@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suggest a job board, community or tool · Layoff Support</title>
+  <meta name="description" content="Know a job board, community or tool that helped you find work? Tell us, and if it's good we'll add it for everyone." />
+  <meta property="og:title" content="What helped you find work?" />
+  <meta property="og:description" content="Know a job board, community or tool that helped you find work? Tell us, and if it's good we'll add it for everyone." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://layoff.support/suggest.html" />
+  <meta property="og:site_name" content="Layoff Support" />
+  <meta property="og:image" content="https://layoff.support/assets/img/og-image.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Hands from different people making a heart together, next to the words: A layoff is a company decision, not a verdict on you." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://layoff.support/assets/img/og-image.jpg?v=2" />
+  <link rel="icon" href="assets/img/logo.avif" />
+  <link rel="stylesheet" href="assets/styles.css?v=202611282206" />
+  <link rel="stylesheet" href="assets/home.css?v=202611282206" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="logo" aria-label="Layoff Support home">
+        <span class="logo__mark" aria-hidden="true"><img src="assets/img/logo.avif" alt="" /></span>
+        <span class="logo__text"><span>layoff</span><span>support</span></span>
+      </a>
+      <button class="site-nav__toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="plan.html">Your plan</a>
+        <a href="offers.html">Get help</a>
+        <a href="jobs.html">Find work</a>
+        <a href="marketplace.html" class="btn btn--primary btn--sm site-nav__cta">Work Board</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container page__narrow st-page">
+      <p class="h-eyebrow">Suggest something</p>
+      <h1>What helped you find work?</h1>
+      <p class="st-lead">A job board, a community, a tool, a newsletter, a person. Tell us about it and we'll check it out. If it's good, it goes on our list for everyone.</p>
+
+      <form class="st-form" id="sugForm" novalidate>
+        <label class="st-label" for="sgName">What's it called?</label>
+        <input id="sgName" name="name" maxlength="120" required placeholder="e.g. Women in Product Slack, Otta, a local meetup">
+
+        <fieldset class="st-share">
+          <legend class="st-label">What kind of thing is it?</legend>
+          <label><input type="radio" name="kind" value="job_board"> Job board</label>
+          <label><input type="radio" name="kind" value="community"> Community or group</label>
+          <label><input type="radio" name="kind" value="tool"> Tool or app</label>
+          <label><input type="radio" name="kind" value="newsletter"> Newsletter</label>
+          <label><input type="radio" name="kind" value="person"> A person or service</label>
+          <label><input type="radio" name="kind" value="other" checked> Something else</label>
+        </fieldset>
+
+        <label class="st-label" for="sgLink">Link <small class="st-opt">(if you have it)</small></label>
+        <input id="sgLink" name="link" maxlength="300" inputmode="url" placeholder="https://">
+
+        <label class="st-label" for="sgWhy">How did it help? <small class="st-opt">(optional)</small></label>
+        <textarea id="sgWhy" name="why" rows="3" maxlength="1500" placeholder="A sentence is plenty."></textarea>
+
+        <details class="st-more">
+          <summary>A bit more (optional)</summary>
+          <label class="st-email">Who is it best for? <input name="good_for" maxlength="200" placeholder="e.g. designers, people over 50, anyone in India"></label>
+          <label class="st-email">Your email <small>(only if you'd like a thank-you or we have a question)</small><input name="email" type="email" maxlength="200" autocomplete="email"></label>
+        </details>
+
+        <p class="st-err" id="sgErr" role="alert" hidden></p>
+        <button type="submit" class="btn btn--primary">Send suggestion</button>
+        <p class="st-small">We check every suggestion before adding it. Nobody pays to be listed.</p>
+      </form>
+
+      <div class="st-done" id="sugDone" hidden>
+        <h2>Thanks, that's really helpful</h2>
+        <p>We'll take a look. Got another one? <a href="suggest.html" id="sgAgain">Suggest something else</a></p>
+        <p><a href="jobs.html">See our job boards</a> · <a href="tools.html">See our tools</a></p>
+      </div>
+    </div>
+  </main>
+
+  <style>
+    .st-lead { font-size: 18px; line-height: 1.6; color: #334155; }
+    .st-form { margin-top: 22px; display: grid; gap: 12px; padding: 24px; border-radius: 20px; background: linear-gradient(135deg, #f0fdfa, #eff6ff); border: 1px solid #e2e8f0; }
+    .st-label { font-weight: 600; color: #0f172a; font-size: 15px; margin-top: 4px; }
+    .st-opt { font-weight: 400; color: #64748b; }
+    .st-form textarea, .st-form input[name="name"], .st-form input[name="link"], .st-email input { width: 100%; font: inherit; font-size: 16px; line-height: 1.55; padding: 12px 14px; border-radius: 12px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; resize: vertical; }
+    .st-form textarea:focus, .st-form input:focus { outline: none; border-color: #0f766e; box-shadow: 0 0 0 3px #ccfbf1; }
+    .st-share { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .st-share legend { margin-bottom: 8px; }
+    .st-share label { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-size: 15px; cursor: pointer; }
+    .st-share label:has(input:checked) { border-color: #0f766e; background: #f0fdfa; }
+    .st-share input { accent-color: #0f766e; }
+    .st-more summary { cursor: pointer; color: #0f766e; font-weight: 600; }
+    .st-more[open] { display: grid; gap: 12px; }
+    .st-email { display: grid; gap: 6px; font-size: 15px; font-weight: 600; } .st-email small { font-weight: 400; color: #64748b; }
+    .st-err { margin: 0; color: #b91c1c; }
+    .st-small { margin: 0; font-size: 13px; color: #64748b; }
+    .st-form .btn { justify-self: start; }
+    .st-done { margin-top: 22px; padding: 24px; border-radius: 20px; background: #f0fdfa; border: 1px solid #99f6e4; }
+    .st-done a { color: #0f766e; font-weight: 600; }
+  </style>
+  <script>
+    (function () {
+      var form = document.getElementById('sugForm'), err = document.getElementById('sgErr');
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var f = new FormData(form), name = String(f.get('name') || '').trim();
+        if (name.length < 2) { err.textContent = 'Tell us what it’s called, then press Send.'; err.hidden = false; return; }
+        var link = String(f.get('link') || '').trim();
+        if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
+        var email = String(f.get('email') || '').trim();
+        if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'That email doesn’t look quite right. You can also leave it empty.'; err.hidden = false; return; }
+        var came = null; try { came = sessionStorage.getItem('ls_came_from'); } catch (x) {}
+        var row = { name: name.slice(0, 120), link: link.slice(0, 300) || null, kind: String(f.get('kind') || 'other'),
+          why: String(f.get('why') || '').trim().slice(0, 1500) || null, good_for: String(f.get('good_for') || '').trim().slice(0, 200) || null,
+          email: email || null, came_from: came };
+        err.hidden = true; form.querySelector('button[type=submit]').disabled = true;
+        try {
+          await window.LS.ready;
+          var res = await window.LS.db.from('suggestions').insert(row);
+          if (res.error) throw res.error;
+          form.hidden = true; document.getElementById('sugDone').hidden = false;
+        } catch (x) {
+          form.querySelector('button[type=submit]').disabled = false;
+          err.textContent = 'Something went wrong. Please try again, or email it to contact@laidoff.support.'; err.hidden = false;
+        }
+      });
+    })();
+  </script>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4 class="footer__heading">Get through it</h4>
+          <ul class="footer__list">
+            <li><a href="plan.html">Your deadlines and plan</a></li>
+            <li><a href="calculator.html">How long will my money last?</a></li>
+            <li><a href="offers.html">Our picks: best low-cost help</a></li>
+            <li><a href="plan.html#cover">Health coverage</a></li>
+            <li><a href="therapists.html">Affordable therapy</a></li>
+            <li><a href="mentors.html">Find a mentor</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Find work</h4>
+          <ul class="footer__list">
+            <li><a href="marketplace.html">Work Board: jobs and gigs</a></li>
+            <li><a href="jobs.html">Job boards</a></li>
+            <li><a href="tools.html">Job search tools</a></li>
+            <li><a href="communities.html">Communities</a></li>
+            <li><a href="blog.html">Stories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">In crisis right now?</h4>
+          <p class="footer__msg">In the US, call or text 988. Free, 24/7 and confidential. Elsewhere, call your local emergency number.</p>
+          <h4 class="footer__heading footer__heading--mt">About</h4>
+          <ul class="footer__list">
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="marketplace.html">Work Board</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; <span data-year>2026</span> Layoff Support, a Data and AI Consulting project. General information, not legal, medical or financial advice.</p>
+        <a href="index.html" class="logo footer__logo" aria-label="Layoff Support home">
+          <span class="logo__mark" aria-hidden="true"><img src="assets/img/logo.avif" alt="" /></span>
+          <span class="logo__text"><span>layoff</span><span>support</span></span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/script.js?v=202611282206"></script>
+  <script src="assets/subscribe.js?v=202611282206"></script>
+  <script src="assets/auth.js?v=202611282206"></script>
+  <script src="assets/calm.js?v=202611282206"></script>
+</body>
+</html>
