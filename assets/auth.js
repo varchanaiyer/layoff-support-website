@@ -37,7 +37,7 @@
     if (document.querySelector('link[href*="assets/auth.css"]')) return;
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = 'assets/auth.css?v=202611281952';
+    l.href = 'assets/auth.css?v=202611282010';
     document.head.appendChild(l);
   }
 
