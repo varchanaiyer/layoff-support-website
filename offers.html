@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Our picks: the best low-cost help after a layoff — Layoff Support</title>
-  <meta name="description" content="A short, researched list of the best free and low-cost options for health coverage, therapy, legal help, coaching and job-search tools after a US layoff." />
+  <meta name="description" content="A short, researched list of the best free and low-cost options for health coverage, therapy, legal help, coaching and job-search tools after a layoff, matched to where you live." />
   <meta property="og:title" content="Our picks: the best low-cost help after a layoff — Layoff Support" />
-  <meta property="og:description" content="A short, researched list of the best free and low-cost options for health coverage, therapy, legal help, coaching and job-search tools after a US layoff." />
+  <meta property="og:description" content="A short, researched list of the best free and low-cost options for health coverage, therapy, legal help, coaching and job-search tools after a layoff, matched to where you live." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://layoff.support/offers.html" />
   <meta property="og:site_name" content="Layoff Support" />
@@ -17,8 +17,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://layoff.support/assets/img/og-image.jpg?v=2" />
   <link rel="icon" href="assets/img/logo.avif" />
-  <link rel="stylesheet" href="assets/styles.css?v=202611281942" />
-  <link rel="stylesheet" href="assets/home.css?v=202611281942" />
+  <link rel="stylesheet" href="assets/styles.css?v=202611281950" />
+  <link rel="stylesheet" href="assets/home.css?v=202611281950" />
 </head>
 <body>
 
@@ -43,19 +43,30 @@
   <main id="main" class="page">
     <div class="container page__narrow">
       <p class="h-eyebrow">Our picks</p>
-      <h1>The best low-cost help after a layoff</h1>
-      <p>Money is tight after a layoff, so we kept this list short. We researched the options in each area and picked the few that give the most for the least, mostly free. No ads, and nobody pays to be listed.</p>
-      <p class="page__meta">Checked 21 November 2026. For people in the US. Prices and rules change, so confirm on the provider's site. General information, not legal, medical or financial advice.</p>
-      <nav class="picks__jump" aria-label="Jump to">
-        <a href="#health">Health coverage</a><a href="#therapy">Therapy</a><a href="#legal">Legal help</a><a href="#coaching">Coaches and mentors</a><a href="#tools">Job-search tools</a><a href="#avoid">What to avoid</a>
-      </nav>
-      <div class="ls-nudge">
-        <p data-signed-out><b>Not sure which apply to you?</b> Tell us your state and situation, and we'll show the options that fit.</p>
-        <p data-signed-in hidden><b>Matched to you:</b> see the options for your state on your progress page.</p>
-        <a href="account.html#for-you" class="btn btn--primary btn--sm" data-signed-out data-require-signin="Tell us your state and what you need, and we'll show which of these options apply to you.">Match to my state</a>
-        <a href="account.html#for-you" class="btn btn--primary btn--sm" data-signed-in hidden>See my matches</a>
+      <h1>Low-cost help that fits where you are</h1>
+      <p class="of-lead">Two quick questions, and we'll show you only what's useful. Mostly free. No ads, and nobody pays to be listed.</p>
+
+      <div class="of-step" id="ofStep1">
+        <p class="of-q"><span class="of-n">1</span> Where do you live?</p>
+        <div class="of-chips" id="ofCountry">
+          <button type="button" data-c="US">United States</button><button type="button" data-c="UK">United Kingdom</button><button type="button" data-c="CA">Canada</button><button type="button" data-c="IN">India</button><button type="button" data-c="AU">Australia</button><button type="button" data-c="DE">Germany</button><button type="button" data-c="XX">Somewhere else</button>
+        </div>
       </div>
-      <section class="picks" id="health">
+
+      <div class="of-step" id="ofStep2" hidden>
+        <p class="of-q"><span class="of-n">2</span> What would help most right now?</p>
+        <div class="of-chips of-chips--need" id="ofNeed">
+          <button type="button" data-n="health"><span aria-hidden="true">🩺</span> Staying covered for health</button>
+          <button type="button" data-n="therapy"><span aria-hidden="true">💬</span> Someone to talk to</button>
+          <button type="button" data-n="legal"><span aria-hidden="true">⚖️</span> Legal help with severance</button>
+          <button type="button" data-n="coaching"><span aria-hidden="true">🧭</span> A coach or mentor</button>
+          <button type="button" data-n="tools"><span aria-hidden="true">🧰</span> Free job-search tools</button>
+        </div>
+      </div>
+
+      <div id="ofResult" hidden>
+        <div id="ofOther"></div>
+      <section class="picks" id="health" data-us="health" hidden>
         <h2>Health coverage</h2>
         <p class="picks__intro">Don't pay for COBRA by default. For most people one of these is far cheaper.</p>
         <ol class="picks__list">
@@ -110,7 +121,7 @@
         </ol>
         <p class="picks__note"><b>Deadlines right now:</b> pick a HealthCare.gov plan by <b>15 December 2026</b> for coverage from 1 January. Open enrollment ends 15 January 2027. If you're uninsured and need hospital care, ask the hospital for its <b>financial assistance policy</b>: every nonprofit hospital has to have one, and you can apply even after you get the bill.</p>
       </section>
-      <section class="picks" id="therapy">
+      <section class="picks" id="therapy" data-us="therapy" hidden>
         <h2>Therapy and mental health</h2>
         <p class="picks__intro">Real support that costs little or nothing.</p>
         <ol class="picks__list">
@@ -165,7 +176,7 @@
         </ol>
         <p class="picks__note"><b>Free tip:</b> ask your former employer's HR whether your Employee Assistance Program (EAP) still works. Some keep offering free counseling sessions for weeks or months after a layoff.</p>
       </section>
-      <section class="picks" id="legal">
+      <section class="picks" id="legal" data-us="legal" hidden>
         <h2>Legal help</h2>
         <p class="picks__intro">Most important before you sign a severance agreement, and if your unemployment claim is denied.</p>
         <ol class="picks__list">
@@ -220,7 +231,7 @@
         </ol>
         <p class="picks__note"><b>If you're 40 or over:</b> your employer must give you at least 21 days to consider a severance agreement (45 in a group layoff), tell you in writing to see a lawyer, and let you change your mind within 7 days of signing. Don't sign on the spot.</p>
       </section>
-      <section class="picks" id="coaching">
+      <section class="picks" id="coaching" data-us="coaching" hidden>
         <h2>Coaches and mentors</h2>
         <p class="picks__intro">Free coaching is better than most people expect. Try these before paying anyone.</p>
         <ol class="picks__list">
@@ -274,7 +285,7 @@
         </li>
         </ol>
       </section>
-      <section class="picks" id="tools">
+      <section class="picks" id="tools" data-us="tools" hidden>
         <h2>Job-search tools</h2>
         <p class="picks__intro">You don't need a paid resume tool. These free ones cover almost everything.</p>
         <ol class="picks__list">
@@ -318,18 +329,28 @@
           <div class="pick__rank">4</div>
           <div class="pick__body">
             <h3>Free courses through your library or state</h3>
-            <p>Many public libraries give free LinkedIn Learning with a library card. Some states, such as New York, give free Coursera to people who are out of work.</p>
+            <p>Many public libraries give free LinkedIn Learning with a library card. Some US states, such as New York, give free Coursera to people who are out of work.</p>
             <dl class="pick__facts">
               <div><dt>Cost</dt><dd>Free.</dd></div>
-              <div><dt>Watch out</dt><dd>What's on offer depends on your library and state. Your American Job Center can tell you.</dd></div>
+              <div><dt>Watch out</dt><dd>What's on offer depends on your library. In the US, your American Job Center can tell you.</dd></div>
             </dl>
             <a class="pick__link" href="https://www.google.com/search?q=library+card+LinkedIn+Learning" target="_blank" rel="noopener">Ask your library &rarr;</a>
           </div>
         </li>
         </ol>
       </section>
-      <section class="picks picks--avoid" id="avoid">
-        <h2>What we left out, and why</h2>
+        <div class="of-more" id="ofMore">
+          <p class="of-q of-q--small">Anything else on your mind?</p>
+          <div class="of-chips of-chips--small" id="ofNeed2"></div>
+        </div>
+        <div class="ls-nudge" data-signed-out>
+          <p><b>Want these in your inbox, one at a time?</b> Make a free account (no password, just an email link) and we'll match the help to your situation.</p>
+          <a href="account.html#for-you" class="btn btn--primary btn--sm" data-require-signin="Tell us where you are and what you need, and we'll match the help to you.">Match it to me</a>
+        </div>
+      </div>
+
+      <details class="picks picks--avoid of-avoid" id="avoid">
+        <summary><h2>What we left out, and why</h2></summary>
         <ul>
           <li><b>"$2.95 resume" trials</b> (Resume.io, Resume Genius and similar). They quietly turn into $25-plus subscriptions that renew every few weeks.</li>
           <li><b>Bots that apply to jobs for you.</b> Recruiters are filtering out mass AI applications, so they rarely help.</li>
@@ -338,7 +359,8 @@
           <li><b>LegalShield and other monthly legal plans.</b> A recurring bill, with many complaints about charges after cancelling.</li>
           <li><b>LinkedIn Premium.</b> No discount for job seekers, and the free tools above do the same job.</li>
         </ul>
-      </section>
+      </details>
+      <p class="page__meta of-meta">Checked November 2026. Prices and rules change, so confirm on the provider's site. General information, not legal, medical or financial advice.</p>
     </div>
   </main>
 
@@ -391,9 +413,134 @@
     </div>
   </footer>
 
-  <script src="assets/script.js?v=202611281942"></script>
-  <script src="assets/auth.js?v=202611281942"></script>
-  <script src="assets/subscribe.js?v=202611281942"></script>
-  <script src="assets/calm.js?v=202611281942"></script>
+  <script src="assets/script.js?v=202611281950"></script>
+  <script src="assets/auth.js?v=202611281950"></script>
+  <script src="assets/subscribe.js?v=202611281950"></script>
+  <script src="assets/calm.js?v=202611281950"></script>
+<style>
+  .of-lead { font-size: 18px; line-height: 1.6; color: #334155; }
+  .of-step { margin: 22px 0; padding: 22px; border-radius: 20px; background: linear-gradient(135deg, #f0fdfa, #f8fafc); border: 1px solid #e2e8f0; }
+  .of-q { margin: 0 0 14px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; line-height: 1.15; color: #0f172a; display: flex; align-items: center; gap: 12px; }
+  .of-q--small { font-size: 22px; }
+  .of-n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #0f766e; color: #fff; font: 700 15px/30px Inter, sans-serif; text-align: center; }
+  .of-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .of-chips button { font: inherit; font-size: 15px; padding: 10px 16px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer; }
+  .of-chips button:hover { border-color: #0f766e; }
+  .of-chips button[aria-pressed="true"] { background: #0f766e; border-color: #0f766e; color: #fff; }
+  .of-chips--need button { padding: 12px 18px; }
+  .of-chips--small button { font-size: 14px; padding: 8px 14px; }
+  .of-step.is-done { padding: 14px 18px; }
+  .of-step.is-done .of-q { font-size: 20px; margin-bottom: 10px; }
+  #ofResult .picks { margin-top: 8px; }
+  #ofResult .pick.of-later { display: none; }
+  #ofResult .picks.is-open .pick.of-later { display: flex; }
+  .of-showmore { margin-top: 12px; font: inherit; font-weight: 600; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+  .of-more { margin: 30px 0 20px; }
+  .of-avoid { margin-top: 30px; }
+  .of-avoid summary { cursor: pointer; list-style: none; }
+  .of-avoid summary h2 { display: inline; }
+  .of-avoid summary::after { content: ' +'; font-size: 22px; color: #0f766e; }
+  .of-avoid[open] summary::after { content: ' –'; }
+  .of-meta { margin-top: 18px; }
+</style>
+<script>
+(function () {
+  var NAMES = { US: 'the US', UK: 'the UK', CA: 'Canada', IN: 'India', AU: 'Australia', DE: 'Germany', XX: 'your country' };
+  var NEEDS = { health: 'Staying covered for health', therapy: 'Someone to talk to', legal: 'Legal help with severance', coaching: 'A coach or mentor', tools: 'Free job-search tools' };
+  // [title, text, cost, watch out, link, link text]
+  var ADP = ['ADPList', 'Book 1:1 video sessions with working professionals for CV, portfolio and interview feedback. Strongest in tech, design and product.', 'Many mentors are free.', 'Popular mentors book up fast.', 'https://adplist.org', 'Find a mentor'];
+  var ALUM = ['Your university’s alumni career service', 'Many universities offer graduates free sessions with career advisers who know your field.', 'Usually free.', 'Some limit it by graduation year.', 'https://www.google.com/search?q=alumni+career+service', 'Search your university'];
+  var EAP = ['Ask about your Employee Assistance Programme', 'If your employer had one, ask HR whether you can still use it. Some keep offering free counselling sessions for a while after a layoff.', 'Free.', 'Not every employer has one.', '', ''];
+  var D = {
+    health: {
+      UK: ['The NHS keeps covering you', [['Nothing to switch', 'NHS care doesn’t depend on your job, so your GP and hospital care carry on as normal.', 'Free.', '', '', ''], ['Help with prescriptions and dental costs', 'If you claim certain benefits, such as Universal Credit within the income limits, you may get free prescriptions, NHS dental treatment and eye tests.', 'Free if you qualify.', 'Check before you pay for a prescription.', 'https://www.nhs.uk/nhs-services/help-with-health-costs/', 'Check help with health costs'], ['Private medical insurance from work', 'It usually ends with your job. Ask the insurer whether you can carry it on personally, but you don’t need it to stay covered.', 'Your choice.', '', '', '']]],
+      CA: ['Your provincial plan keeps covering you', [['Provincial health insurance continues', 'Doctor and hospital care through your province or territory doesn’t depend on your job.', 'Free.', '', '', ''], ['Convert your workplace drug and dental cover', 'Extended health, drug and dental cover from work usually stops when you leave. Ask HR about converting it to a personal plan straight away.', 'You pay the premium.', 'The window is often short, commonly 31 to 60 days.', '', ''], ['Help with prescriptions', 'Many provinces have drug programmes for people on low incomes. Search your province’s drug plan.', 'Depends on income.', '', '', '']]],
+      IN: ['Keep your health insurance going', [['Move to an individual policy', 'Insurance rules let you migrate from your group policy to an individual one with the same insurer and keep credit for waiting periods you’ve already served.', 'You pay the premium.', 'Ask your insurer before your last day.', '', ''], ['Government cover', 'If your household is eligible, Ayushman Bharat PM-JAY gives free hospital cover.', 'Free if eligible.', '', 'https://pmjay.gov.in/', 'Check PM-JAY'], ['Know when cover ends', 'Employer group health insurance usually stops on your last day, or soon after. Get the date in writing.', '', '', '', '']]],
+      AU: ['Medicare keeps covering you', [['Medicare continues', 'Public health cover through Medicare doesn’t depend on your job.', 'Free.', '', '', ''], ['Health Care Card', 'If you get JobSeeker Payment you may get a Health Care Card, which lowers the cost of medicines.', 'Free if eligible.', '', 'https://www.servicesaustralia.gov.au/health-care-card', 'Health Care Card'], ['Pausing private cover', 'You can go up to 1,094 days without private hospital cover before you risk a Lifetime Health Cover loading later.', '', 'Count the days if you pause it.', '', '']]],
+      DE: ['Your health insurance continues', [['While you get Arbeitslosengeld', 'The Agentur für Arbeit pays your statutory health insurance contributions. Tell your Krankenkasse you’ve lost your job.', 'Paid for you.', '', '', ''], ['Register within 3 days', 'Register as job-seeking with the Agentur within 3 days of your notice, so your benefit and cover start on time.', 'Free.', 'Late registration can cost a week of benefit.', 'https://www.arbeitsagentur.de/arbeitslos-arbeit-finden', 'Agentur für Arbeit'], ['If you don’t get benefits', 'You stay insured, but you may need to pay voluntary contributions yourself. Ask your Krankenkasse what applies to you.', '', '', '', '']]],
+      XX: ['Keep yourself covered', [['Find out when your cover ends', 'Ask HR the exact date your workplace health cover stops, and whether you can continue it personally.', '', '', '', ''], ['Check public cover', 'Many countries have public health care or programmes for people who’ve lost work. Look up your health ministry’s website this week.', '', '', '', ''], ['Don’t let it lapse', 'Gaps in cover can mean waiting periods or higher prices later, so sort this before your last day if you can.', '', '', '', '']]],
+    },
+    therapy: {
+      UK: ['Free support in the UK', [['Samaritans', 'Talk to someone any time, about anything. Call 116 123.', 'Free, 24/7.', '', 'https://www.samaritans.org/', 'Samaritans'], ['NHS Talking Therapies', 'In England you can refer yourself for free talking therapy for anxiety and low mood, without seeing a GP.', 'Free.', 'Waiting times vary by area.', 'https://www.nhs.uk/service-search/mental-health/find-an-nhs-talking-therapies-service', 'Find your local service'], EAP]],
+      CA: ['Free support in Canada', [['9-8-8', 'Call or text 9-8-8 for suicide crisis support, any time.', 'Free, 24/7.', '', 'https://988.ca/', '988.ca'], ['211', 'Call or text 2-1-1 to find free and low-cost counselling and community services near you.', 'Free.', '', 'https://211.ca/', '211.ca'], EAP]],
+      IN: ['Free support in India', [['Tele MANAS', 'The government’s mental health helpline. Call 14416 to talk to a counsellor in your language.', 'Free, 24/7.', '', 'https://telemanas.mohfw.gov.in/', 'Tele MANAS'], ['iCall', 'Free counselling by trained psychologists from TISS, by phone or email. Call 9152987821.', 'Free.', 'Daytime hours, Monday to Saturday.', 'https://icallhelpline.org/', 'iCall'], EAP]],
+      AU: ['Free and low-cost support in Australia', [['Lifeline', 'Talk to someone any time. Call 13 11 14.', 'Free, 24/7.', '', 'https://www.lifeline.org.au/', 'Lifeline'], ['Beyond Blue', 'Counsellors by phone or chat. Call 1300 22 4636.', 'Free, 24/7.', '', 'https://www.beyondblue.org.au/', 'Beyond Blue'], ['A Mental Health Treatment Plan', 'Ask your GP for one, and Medicare rebates part of the cost of sessions with a psychologist.', 'Rebated; some clinics bulk-bill.', 'Ask about gap fees first.', '', '']]],
+      DE: ['Free support in Germany', [['TelefonSeelsorge', 'Talk to someone any time. Call 0800 111 0 111 or 0800 111 0 222.', 'Free, 24/7, anonymous.', '', 'https://www.telefonseelsorge.de/', 'TelefonSeelsorge'], ['Psychotherapeutische Sprechstunde', 'Your statutory health insurance covers a first consultation with a psychotherapist. Call 116117 to get an appointment.', 'Covered by your Krankenkasse.', 'Waits for ongoing therapy can be long.', 'https://www.116117.de/', '116117'], EAP]],
+      XX: ['Someone to talk to', [['Find a helpline', 'Free, confidential helplines in more than 130 countries, searchable by topic.', 'Free.', '', 'https://findahelpline.com/', 'findahelpline.com'], EAP]],
+    },
+    legal: {
+      UK: ['Legal help in the UK', [['Acas', 'Free, impartial advice on redundancy, notice and settlement agreements. Call 0300 123 1100.', 'Free.', '', 'https://www.acas.org.uk/', 'Acas'], ['Citizens Advice', 'Free help with redundancy pay, benefits and money.', 'Free.', '', 'https://www.citizensadvice.org.uk/work/', 'Citizens Advice'], ['Settlement agreements', 'For a settlement agreement to be valid you must get advice from an independent adviser, and employers usually pay towards it. Ask how much.', 'Usually paid by your employer.', 'Don’t sign before you’ve had the advice.', '', '']]],
+      CA: ['Legal help in Canada', [['Your province’s employment standards office', 'Free information on notice, termination and severance pay where you live.', 'Free.', '', 'https://www.google.com/search?q=employment+standards+termination+pay+my+province', 'Find your province’s office'], ['Lawyer referral services', 'Many law societies run a referral service with a short free first consultation. Ontario’s gives you 30 minutes.', 'First consultation free.', '', '', ''], ['Before you sign', 'Severance offers are often lower than what the courts would give. Get advice before you sign.', '', 'Don’t sign on the spot.', '', '']]],
+      IN: ['Legal help in India', [['Free legal aid', 'The National Legal Services Authority gives free legal aid to people who qualify. Call 15100.', 'Free if eligible.', '', 'https://nalsa.gov.in/', 'NALSA'], ['Your state labour department', 'Can tell you what notice, retrenchment compensation and gratuity you’re owed.', 'Free.', '', '', ''], ['Before you sign', 'Read any full-and-final settlement or release form carefully, and ask for time to get advice.', '', 'Don’t sign on the spot.', '', '']]],
+      AU: ['Legal help in Australia', [['Fair Work Ombudsman', 'Free information on redundancy pay, notice and entitlements. Call 13 13 94.', 'Free.', '', 'https://www.fairwork.gov.au/', 'Fair Work Ombudsman'], ['Community legal centres', 'Free legal advice, including on employment.', 'Free.', '', 'https://clcs.org.au/', 'Find a centre'], ['21 days', 'If you think it was an unfair dismissal rather than a genuine redundancy, you have 21 days to apply to the Fair Work Commission.', '', 'The deadline is strict.', 'https://www.fwc.gov.au/', 'Fair Work Commission']]],
+      DE: ['Legal help in Germany', [['3 weeks to challenge it', 'If you want to challenge a dismissal, you must file a Kündigungsschutzklage at the labour court within 3 weeks of receiving it.', '', 'The deadline is strict.', '', ''], ['The Rechtsantragstelle', 'Every Arbeitsgericht has an office that helps you file a claim yourself, free of charge.', 'Free.', '', '', ''], ['Your union', 'If you’re a member, your union usually gives you free legal advice and representation.', 'Free for members.', '', '', '']]],
+      XX: ['Legal help', [['Before you sign', 'Ask for time to read any severance or settlement agreement, and get advice before you sign.', '', 'Don’t sign on the spot.', '', ''], ['Your labour ministry', 'Most countries publish what notice and severance you’re owed. Search your labour ministry’s site.', 'Free.', '', '', '']]],
+    },
+    coaching: {
+      UK: ['Free career help in the UK', [['National Careers Service', 'Free advice from qualified careers advisers, by phone, chat or in person. Call 0800 100 900 (England).', 'Free.', '', 'https://nationalcareers.service.gov.uk/', 'National Careers Service'], ALUM, ADP]],
+      CA: ['Free career help in Canada', [['Provincial employment services', 'Free career advice, CV help and sometimes training money, such as Employment Ontario or WorkBC.', 'Free.', '', 'https://www.google.com/search?q=employment+services+my+province', 'Find yours'], ALUM, ADP]],
+      IN: ['Free career help in India', [['National Career Service', 'The government’s free portal for jobs and career counselling.', 'Free.', '', 'https://www.ncs.gov.in/', 'NCS portal'], ALUM, ADP]],
+      AU: ['Free career help in Australia', [['Workforce Australia', 'Free employment services and career advice.', 'Free.', '', 'https://www.workforceaustralia.gov.au/', 'Workforce Australia'], ALUM, ADP]],
+      DE: ['Free career help in Germany', [['Berufsberatung im Erwerbsleben', 'Free career guidance from the Agentur für Arbeit, for changing direction or retraining.', 'Free.', '', 'https://www.arbeitsagentur.de/', 'Agentur für Arbeit'], ALUM, ADP]],
+      XX: ['Free career help', [ADP, ALUM]],
+    },
+  };
+  var esc = function (t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; };
+  function pickHTML(p, i) {
+    var facts = (p[2] ? '<div><dt>Cost</dt><dd>' + esc(p[2]) + '</dd></div>' : '') + (p[3] ? '<div><dt>Watch out</dt><dd>' + esc(p[3]) + '</dd></div>' : '');
+    return '<li class="pick' + (i >= 2 ? ' of-later' : '') + '"><div class="pick__rank">' + (i + 1) + '</div><div class="pick__body"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p>' + (facts ? '<dl class="pick__facts">' + facts + '</dl>' : '') + (p[4] ? '<a class="pick__link" href="' + p[4] + '" target="_blank" rel="noopener">' + esc(p[5]) + ' &rarr;</a>' : '') + '</div></li>';
+  }
+  function moreBtn(sec, n) {
+    if (n <= 2 || sec.querySelector('.of-showmore')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'of-showmore'; b.textContent = 'Show ' + (n - 2) + ' more';
+    b.addEventListener('click', function () { sec.classList.add('is-open'); b.remove(); });
+    sec.querySelector('.picks__list').after(b);
+  }
+  var country = null, need = null;
+  var other = document.getElementById('ofOther');
+  function press(box, attr, v) { box.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[attr] === v ? 'true' : 'false'); }); }
+  function render() {
+    document.querySelectorAll('[data-us]').forEach(function (s) { s.hidden = true; });
+    other.innerHTML = '';
+    if (!country || !need) { document.getElementById('ofResult').hidden = true; return; }
+    var sec;
+    if (country === 'US' || (need === 'tools')) {
+      sec = document.querySelector('[data-us="' + need + '"]'); sec.hidden = false;
+      sec.querySelectorAll('.pick').forEach(function (li, i) { li.classList.toggle('of-later', i >= 2); });
+      sec.classList.remove('is-open'); moreBtn(sec, sec.querySelectorAll('.pick').length);
+    } else {
+      var d = D[need][country] || D[need].XX;
+      other.innerHTML = '<section class="picks"><h2>' + esc(d[0]) + '</h2><ol class="picks__list">' + d[1].map(pickHTML).join('') + '</ol></section>';
+      sec = other.querySelector('.picks'); moreBtn(sec, d[1].length);
+    }
+    document.getElementById('ofResult').hidden = false;
+    var rest = Object.keys(NEEDS).filter(function (k) { return k !== need; });
+    document.getElementById('ofNeed2').innerHTML = rest.map(function (k) { return '<button type="button" data-n="' + k + '">' + esc(NEEDS[k]) + '</button>'; }).join('');
+    try { history.replaceState(null, '', '?country=' + country + '&need=' + need); } catch (e) {}
+  }
+  function setCountry(c, quiet) {
+    country = c; press(document.getElementById('ofCountry'), 'c', c);
+    try { localStorage.setItem('ls_hc_country', c); } catch (e) {}
+    if (window.LS && LS.user) LS.db.from('member_profiles').update({ country: c }).eq('id', LS.user.id).then(function () {}, function () {});
+    document.getElementById('ofStep1').classList.add('is-done');
+    var s2 = document.getElementById('ofStep2'); s2.hidden = false;
+    render();
+    if (!quiet && !need) s2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function setNeed(n, scroll) {
+    need = n; press(document.getElementById('ofNeed'), 'n', n); render();
+    if (scroll) document.getElementById('ofResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.getElementById('ofCountry').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setCountry(b.dataset.c); });
+  document.getElementById('ofNeed').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setNeed(b.dataset.n, true); });
+  document.getElementById('ofNeed2').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setNeed(b.dataset.n, true); });
+  var q = new URLSearchParams(location.search), c0 = (q.get('country') || '').toUpperCase(), n0 = q.get('need');
+  if (!c0) { try { c0 = (localStorage.getItem('ls_hc_country') || '').toUpperCase(); } catch (e) {} }
+  if (c0 && !NAMES[c0]) c0 = 'XX';
+  if (n0 && !NEEDS[n0]) n0 = null;
+  if (c0) setCountry(c0, true);
+  if (c0 && n0) setNeed(n0, false);
+})();
+</script>
 </body>
 </html>
