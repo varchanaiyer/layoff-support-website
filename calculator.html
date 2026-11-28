@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How long will my money last? · Layoff Support</title>
+  <meta name="description" content="A free calculator for after a layoff: see how many months your money will last, and what changes it. Nothing leaves your device." />
+  <meta property="og:title" content="How long will my money last?" />
+  <meta property="og:description" content="A free calculator for after a layoff: see how many months your money will last, and what changes it. Nothing leaves your device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://layoff.support/calculator.html" />
+  <meta property="og:site_name" content="Layoff Support" />
+  <meta property="og:image" content="https://layoff.support/assets/img/og-image.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Hands from different people making a heart together, next to the words: A layoff is a company decision, not a verdict on you." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://layoff.support/assets/img/og-image.jpg?v=2" />
+  <link rel="icon" href="assets/img/logo.avif" />
+  <link rel="stylesheet" href="assets/styles.css?v=202611282032" />
+  <link rel="stylesheet" href="assets/home.css?v=202611282032" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="logo" aria-label="Layoff Support home">
+        <span class="logo__mark" aria-hidden="true"><img src="assets/img/logo.avif" alt="" /></span>
+        <span class="logo__text"><span>layoff</span><span>support</span></span>
+      </a>
+      <button class="site-nav__toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="plan.html">Your plan</a>
+        <a href="offers.html">Get help</a>
+        <a href="jobs.html">Find work</a>
+        <a href="marketplace.html" class="btn btn--primary btn--sm site-nav__cta">Work Board</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container cx-wrap">
+      <div class="cx-intro">
+        <p class="h-eyebrow">Money</p>
+        <h1>How long will my money last?</h1>
+        <p class="cx-lead">Put in what you have, what's coming in and what goes out each month. You'll see roughly how many months you've got, and what changes it. Everything stays on this device.</p>
+      </div>
+
+      <div class="cx-grid">
+        <form class="cx-form" id="cx" onsubmit="return false" autocomplete="off">
+          <fieldset class="cx-step">
+            <legend><span class="cx-n">1</span> Where do you live?</legend>
+            <div class="cx-chips" id="cxCountry">
+              <button type="button" data-c="US">US</button><button type="button" data-c="UK">UK</button><button type="button" data-c="CA">Canada</button><button type="button" data-c="IN">India</button><button type="button" data-c="AU">Australia</button><button type="button" data-c="DE">Germany</button><button type="button" data-c="XX">Elsewhere</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="cx-step">
+            <legend><span class="cx-n">2</span> Money you have now</legend>
+            <label class="cx-row">Savings you can use <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="savings" placeholder="0"></span></label>
+            <label class="cx-row">Severance or final pay still to come <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="severance" placeholder="0"></span></label>
+            <label class="cx-row">Anything else you're owed <small>tax refund, money from selling something</small> <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="other" placeholder="0"></span></label>
+          </fieldset>
+
+          <fieldset class="cx-step">
+            <legend><span class="cx-n">3</span> Money coming in</legend>
+            <div class="cx-row cx-row--benefit">
+              <span id="cxBenefitLabel">Unemployment benefit</span>
+              <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="benefit" placeholder="0" aria-labelledby="cxBenefitLabel"></span>
+              <select data-k="benefitPer" aria-label="How often"><option value="week">a week</option><option value="month">a month</option></select>
+              <span class="cx-for">for <input type="number" inputmode="numeric" min="0" max="104" step="1" data-k="benefitWeeks" value="26" aria-label="How many weeks"> weeks</span>
+            </div>
+            <p class="cx-hint" id="cxBenefitHint"></p>
+            <label class="cx-row">A partner's or household income, each month <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="household" placeholder="0"></span></label>
+            <label class="cx-row">Freelance or part-time work, each month <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="side" placeholder="0"></span></label>
+          </fieldset>
+
+          <fieldset class="cx-step">
+            <legend><span class="cx-n">4</span> What goes out each month</legend>
+            <label class="cx-row">Rent or mortgage <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="rent" placeholder="0"></span></label>
+            <label class="cx-row">Food and groceries <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="food" placeholder="0"></span></label>
+            <label class="cx-row">Bills <small>energy, water, phone, internet</small> <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="bills" placeholder="0"></span></label>
+            <label class="cx-row">Health insurance <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="health" placeholder="0"></span></label>
+            <label class="cx-row">Loan and card payments <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="debt" placeholder="0"></span></label>
+            <label class="cx-row">Getting around <small>car, fuel, transit</small> <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="transport" placeholder="0"></span></label>
+            <label class="cx-row">Childcare <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="childcare" placeholder="0"></span></label>
+            <label class="cx-row">Subscriptions <small>streaming, apps, gym</small> <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="subs" placeholder="0"></span></label>
+            <label class="cx-row">Everything else <span class="cx-in"><i class="cx-cur"></i><input type="number" inputmode="decimal" min="0" step="any" data-k="misc" placeholder="0"></span></label>
+            <p class="cx-total">Total each month: <b id="cxCosts">0</b></p>
+          </fieldset>
+
+          <fieldset class="cx-step cx-step--try">
+            <legend><span class="cx-n">5</span> Try a change</legend>
+            <label class="cx-check"><input type="checkbox" data-k="pauseSubs"> Pause my subscriptions</label>
+            <label class="cx-slider">Spend less on food, getting around and everything else <output id="cxTrimOut">0%</output>
+              <input type="range" min="0" max="40" step="5" value="0" data-k="trim">
+            </label>
+          </fieldset>
+
+          <div class="cx-actions">
+            <button type="button" class="btn btn--outline btn--sm" id="cxPrint">Print or save as PDF</button>
+            <button type="button" class="btn btn--outline btn--sm" id="cxClear">Clear everything</button>
+          </div>
+        </form>
+
+        <aside class="cx-result" id="cxResult" aria-live="polite">
+          <p class="cx-r-label">Your runway</p>
+          <p class="cx-big" id="cxBig">Add your costs to start</p>
+          <p class="cx-until" id="cxUntil">Fill in step 4 and your runway appears here.</p>
+          <div class="cx-chart" id="cxChart" hidden>
+            <svg id="cxSvg" viewBox="0 0 640 260" role="img" aria-labelledby="cxChartTitle"><title id="cxChartTitle">Money left at the end of each month</title></svg>
+            <div class="cx-tip" id="cxTip" hidden></div>
+            <p class="cx-chart-cap">Money left at the end of each month</p>
+          </div>
+          <dl class="cx-sum" id="cxSum" hidden>
+            <div><dt>Going out each month</dt><dd id="cxOut"></dd></div>
+            <div><dt>Coming in each month</dt><dd id="cxIn"></dd></div>
+            <div><dt>Gap each month</dt><dd id="cxGap"></dd></div>
+          </dl>
+          <div class="cx-next" id="cxNext" hidden></div>
+          <p class="cx-private">Nothing you type leaves your device. It's saved in this browser so it's here next time.</p>
+        </aside>
+      </div>
+
+      <details class="cx-table-wrap" id="cxTableWrap" hidden>
+        <summary>See it month by month</summary>
+        <table class="cx-table"><thead><tr><th>Month</th><th>Coming in</th><th>Going out</th><th>Left at the end</th></tr></thead><tbody id="cxTable"></tbody></table>
+      </details>
+    </div>
+
+    <a class="cx-bar" id="cxBar" href="#cxResult" hidden></a>
+  </main>
+
+  <style>
+    .cx-wrap { max-width: 1120px; }
+    .cx-lead { font-size: 18px; line-height: 1.6; color: #334155; max-width: 680px; }
+    .cx-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 28px; align-items: start; margin-top: 24px; }
+    .cx-form { display: grid; gap: 16px; }
+    .cx-step { border: 1px solid #e2e8f0; border-radius: 18px; padding: 18px 20px 14px; margin: 0; background: #fff; }
+    .cx-step legend { padding: 0 6px; margin-left: -6px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; color: #0f172a; display: flex; align-items: center; gap: 10px; }
+    .cx-n { width: 26px; height: 26px; border-radius: 50%; background: #0f766e; color: #fff; font: 700 13px/26px Inter, sans-serif; text-align: center; }
+    .cx-chips { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+    .cx-chips button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; color: #0f172a; }
+    .cx-chips button[aria-pressed="true"] { background: #0f766e; border-color: #0f766e; color: #fff; }
+    .cx-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; padding: 10px 0; border-top: 1px solid #f1f5f9; font-size: 15px; color: #0f172a; }
+    .cx-step .cx-row:first-of-type { border-top: 0; }
+    .cx-row small { display: block; grid-column: 1; color: #64748b; font-size: 13px; }
+    .cx-in { display: inline-flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; padding: 0 10px; grid-row: 1 / span 2; grid-column: 2; }
+    .cx-in:focus-within { border-color: #0f766e; box-shadow: 0 0 0 3px #ccfbf1; }
+    .cx-in i { font-style: normal; color: #64748b; font-size: 14px; }
+    .cx-in input { width: 120px; border: 0; padding: 10px 4px; font: inherit; text-align: right; background: transparent; outline: none; }
+    .cx-row--benefit { grid-template-columns: 1fr auto auto; }
+    .cx-row--benefit .cx-in { grid-row: auto; }
+    .cx-row--benefit select { font: inherit; font-size: 14px; padding: 9px 8px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; }
+    .cx-for { grid-column: 1 / -1; justify-self: end; font-size: 14px; color: #475569; }
+    .cx-for input { width: 56px; font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid #cbd5e1; text-align: right; }
+    .cx-hint { margin: 0 0 6px; font-size: 13px; color: #64748b; }
+    .cx-hint a { color: #0f766e; }
+    .cx-total { margin: 8px 0 4px; text-align: right; font-size: 15px; color: #334155; }
+    .cx-total b { color: #0f172a; font-size: 17px; }
+    .cx-check { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 15px; }
+    .cx-check input { width: 18px; height: 18px; accent-color: #0f766e; }
+    .cx-slider { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 8px 0 4px; font-size: 15px; }
+    .cx-slider output { font-weight: 700; color: #0f766e; }
+    .cx-slider input { grid-column: 1 / -1; accent-color: #0f766e; }
+    .cx-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cx-result { position: sticky; top: 88px; border-radius: 22px; padding: 22px; background: linear-gradient(160deg, #f0fdfa, #f8fafc); border: 1px solid #ccfbf1; }
+    .cx-r-label { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0f766e; }
+    .cx-result p.cx-big { margin: 6px 0 4px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; line-height: 1.05; color: #0f172a; }
+    .cx-until { margin: 0 0 14px; color: #334155; font-size: 15px; line-height: 1.5; }
+    .cx-chart { position: relative; margin: 6px 0 12px; }
+    .cx-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .cx-chart-cap { margin: 4px 0 0; font-size: 12px; color: #64748b; }
+    .cx-tip { position: absolute; pointer-events: none; transform: translate(-50%, -110%); background: #0f172a; color: #fff; font-size: 13px; line-height: 1.35; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+    .cx-sum { display: grid; gap: 6px; margin: 0 0 14px; font-size: 14px; }
+    .cx-sum div { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #e2e8f0; padding-top: 6px; }
+    .cx-sum dt { color: #475569; } .cx-sum dd { margin: 0; font-weight: 600; color: #0f172a; }
+    .cx-next { font-size: 14px; line-height: 1.55; color: #334155; background: #fff; border-radius: 14px; padding: 12px 14px; border: 1px solid #e2e8f0; }
+    .cx-next b { color: #0f172a; } .cx-next ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; } .cx-next a { color: #0f766e; font-weight: 600; }
+    .cx-private { margin: 12px 0 0; font-size: 12px; color: #64748b; }
+    .cx-table-wrap { margin-top: 24px; } .cx-table-wrap summary { cursor: pointer; font-weight: 600; color: #0f766e; }
+    .cx-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    .cx-table th, .cx-table td { text-align: right; padding: 6px 8px; border-top: 1px solid #e2e8f0; } .cx-table th:first-child, .cx-table td:first-child { text-align: left; }
+    .cx-table td.neg { color: #b91c1c; }
+    .cx-bar { display: none; }
+    @media (max-width: 900px) {
+      .cx-grid { grid-template-columns: 1fr; }
+      .cx-result { position: static; }
+      .cx-bar:not([hidden]) { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 14px; background: #0f172a; color: #fff; text-decoration: none; font-weight: 600; box-shadow: 0 10px 30px rgba(15, 23, 42, .25); }
+    }
+    @media (max-width: 520px) {
+      .cx-result p.cx-big { font-size: 38px; }
+      .cx-row { grid-template-columns: 1fr; } .cx-in { grid-row: auto; grid-column: 1; justify-self: start; } .cx-in input { width: 150px; text-align: left; }
+      .cx-row--benefit { grid-template-columns: auto auto; } .cx-row--benefit > span:first-child { grid-column: 1 / -1; } .cx-for { justify-self: start; }
+      .cx-big { font-size: 38px; }
+    }
+    @media print { .site-header, .footer, .cx-actions, .cx-bar, .cx-step--try, .skip-link { display: none !important; } .cx-grid { grid-template-columns: 1fr; } .cx-result { position: static; } .cx-table-wrap { display: block; } .cx-table-wrap[hidden] { display: none; } }
+  </style>
+  <script>
+  (function () {
+    var CUR = { US: ['USD', 'en-US', 'Unemployment benefit', 'Each state is different. Your state’s site gives an estimate.'],
+      UK: ['GBP', 'en-GB', 'Universal Credit or New Style JSA', 'New Style JSA usually lasts up to 182 days (26 weeks).'],
+      CA: ['CAD', 'en-CA', 'Employment Insurance (EI)', 'EI usually pays 55% of your average weekly earnings, up to a maximum.'],
+      IN: ['INR', 'en-IN', 'Any benefit or support you get', 'Leave this at zero if you don’t get any.'],
+      AU: ['AUD', 'en-AU', 'JobSeeker Payment', 'Paid every two weeks. Enter the weekly amount.'],
+      DE: ['EUR', 'de-DE', 'Arbeitslosengeld', 'Usually about 60% of your previous net pay (67% with children).'],
+      XX: ['', 'en', 'Unemployment benefit', 'Leave this at zero if you don’t get any.'] };
+    var KEY = 'ls_calc_v1', form = document.getElementById('cx'), country = 'US';
+    var inputs = form.querySelectorAll('[data-k]');
+    function money(n, short) {
+      var c = CUR[country] || CUR.XX, opts = { maximumFractionDigits: 0 };
+      if (short && Math.abs(n) >= 1000) { opts.notation = 'compact'; opts.maximumFractionDigits = 1; }
+      if (c[0]) { opts.style = 'currency'; opts.currency = c[0]; }
+      try { return new Intl.NumberFormat(c[1], opts).format(n); } catch (e) { return Math.round(n).toLocaleString(); }
+    }
+    function val(k) { var el = form.querySelector('[data-k="' + k + '"]'); if (!el) return 0; if (el.type === 'checkbox') return el.checked; var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+    function save() { var d = { country: country }; inputs.forEach(function (el) { d[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; }); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+    function setCountry(c) {
+      country = CUR[c] ? c : 'XX';
+      form.querySelectorAll('#cxCountry button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.c === country ? 'true' : 'false'); });
+      var sym = '';
+      try { var parts = new Intl.NumberFormat(CUR[country][1], { style: 'currency', currency: CUR[country][0] || 'USD' }).formatToParts(0); sym = (parts.find(function (p) { return p.type === 'currency'; }) || {}).value || ''; } catch (e) {}
+      if (!CUR[country][0]) sym = '';
+      form.querySelectorAll('.cx-cur').forEach(function (i) { i.textContent = sym; });
+      document.getElementById('cxBenefitLabel').textContent = CUR[country][2];
+      document.getElementById('cxBenefitHint').innerHTML = CUR[country][3] + ' <a href="plan.html">Your plan has the details for your country.</a>';
+      try { localStorage.setItem('ls_hc_country', country); } catch (e) {}
+    }
+    function months(d) { return d.toLocaleDateString(CUR[country][1], { month: 'short', year: '2-digit' }); }
+    function calc() {
+      var trim = val('trim') / 100; document.getElementById('cxTrimOut').textContent = Math.round(trim * 100) + '%';
+      var fixed = val('rent') + val('bills') + val('health') + val('debt') + val('childcare');
+      var flexible = (val('food') + val('transport') + val('misc')) * (1 - trim);
+      var subs = val('pauseSubs') ? 0 : val('subs');
+      var out = fixed + flexible + subs;
+      var rawOut = fixed + val('food') + val('transport') + val('misc') + val('subs');
+      document.getElementById('cxCosts').textContent = money(rawOut);
+      var start = val('savings') + val('severance') + val('other');
+      var benMonthly = val('benefitPer') === 'month' ? val('benefit') : val('benefit') * 52 / 12;
+      if (form.querySelector('[data-k="benefitPer"]').value === 'month') benMonthly = val('benefit');
+      var benMonths = val('benefitWeeks') * 12 / 52;
+      var other = val('household') + val('side');
+      var big = document.getElementById('cxBig'), until = document.getElementById('cxUntil');
+      var show = function (on) { ['cxChart', 'cxSum', 'cxNext', 'cxTableWrap'].forEach(function (id) { document.getElementById(id).hidden = !on; }); };
+      var bar = document.getElementById('cxBar');
+      save();
+      if (!out) { big.textContent = 'Add your costs to start'; until.textContent = 'Fill in step 4 and your runway appears here.'; show(false); bar.hidden = true; return; }
+      var rows = [], bal = start, runOut = null, now = new Date(), H = 36;
+      for (var m = 1; m <= H; m++) {
+        var benShare = Math.max(0, Math.min(1, benMonths - (m - 1)));
+        var inc = other + benMonthly * benShare;
+        var before = bal; bal = bal + inc - out;
+        var d = new Date(now.getFullYear(), now.getMonth() + m, 1);
+        rows.push({ m: m, date: d, inc: inc, out: out, bal: bal });
+        if (runOut === null && bal < 0) runOut = (m - 1) + (before / (out - inc));
+      }
+      var firstIn = other + benMonthly * Math.min(1, benMonths), gap = out - firstIn;
+      document.getElementById('cxOut').textContent = money(out);
+      document.getElementById('cxIn').textContent = money(firstIn);
+      document.getElementById('cxGap').textContent = gap > 0 ? money(gap) : 'None';
+      var lastGap = out - other;
+      if (runOut === null) {
+        big.textContent = lastGap <= 0 ? 'Your income covers it' : 'More than 3 years';
+        until.innerHTML = lastGap <= 0 ? 'What comes in each month covers what goes out, even after benefits end.' : 'At this rate your money lasts more than three years.';
+      } else {
+        var mo = runOut < 6 ? Math.floor(runOut) : Math.round(runOut), wk = runOut < 6 ? Math.round((runOut - mo) * 4.3) : 0;
+        big.textContent = mo < 1 ? 'Less than a month' : 'About ' + mo + (mo === 1 ? ' month' : ' months') + (wk >= 2 && mo < 6 ? ' and ' + wk + ' weeks' : '');
+        var endDate = new Date(now.getTime() + runOut * 30.44 * 864e5);
+        until.innerHTML = 'At this rate your money lasts until about <b>' + endDate.toLocaleDateString(CUR[country][1], { month: 'long', year: 'numeric' }) + '</b>.';
+      }
+      bar.hidden = false; bar.innerHTML = '<span>' + big.textContent + '</span><span>See it ↓</span>';
+      // next steps
+      var n = document.getElementById('cxNext'), r = runOut === null ? 99 : runOut, tips;
+      if (r < 3) tips = ['<b>This is tight, so act this week.</b>', ['Call your landlord, lenders and utility companies and ask about hardship plans. It’s easier before a payment is missed.', 'Claim every benefit you might get, even if you’re not sure. <a href="plan.html">Your plan</a> lists them.', 'Look for free help near you on <a href="offers.html">our picks</a>.']];
+      else if (r < 6) tips = ['<b>You have some time, but not loads.</b>', ['Try the changes in step 5 and see what moves the date.', 'If you have card debt, ask the lender about a lower rate or a payment pause now.', 'Check you’ve claimed everything you’re owed: <a href="plan.html">your plan</a>.']];
+      else tips = ['<b>You have a bit of breathing room.</b>', ['Keep a little aside for surprises, like a car repair or a medical bill.', 'Come back and update this each month. It only takes a minute.', 'If you have a 401(k) or pension, leave it alone if you can.']];
+      n.innerHTML = tips[0] + '<ul>' + tips[1].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+      // table
+      var shown = rows.slice(0, Math.min(H, Math.max(12, Math.ceil(r) + 3)));
+      document.getElementById('cxTable').innerHTML = shown.map(function (x) { return '<tr><td>' + x.date.toLocaleDateString(CUR[country][1], { month: 'long', year: 'numeric' }) + '</td><td>' + money(x.inc) + '</td><td>' + money(x.out) + '</td><td' + (x.bal < 0 ? ' class="neg"' : '') + '>' + money(x.bal) + '</td></tr>'; }).join('');
+      show(true);
+      draw([{ m: 0, date: now, bal: start }].concat(shown), benMonths);
+    }
+    function draw(pts, benMonths) {
+      var svg = document.getElementById('cxSvg'), W = 640, H = 260, L = 58, R = 12, T = 14, B = 30;
+      var maxB = Math.max.apply(null, pts.map(function (p) { return p.bal; })), minB = Math.min(0, Math.min.apply(null, pts.map(function (p) { return p.bal; })));
+      if (maxB <= 0) maxB = 1;
+      var x = function (m) { return L + (W - L - R) * m / (pts.length - 1); };
+      var y = function (v) { return T + (H - T - B) * (maxB - v) / (maxB - minB); };
+      var g = '';
+      [maxB, maxB / 2, 0].concat(minB < 0 ? [minB] : []).forEach(function (v) { g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v === 0 ? '#94a3b8' : '#e2e8f0') + '" stroke-width="1"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="#64748b">' + money(v, true) + '</text>'; });
+      var step = pts.length > 24 ? 6 : 3;
+      pts.forEach(function (p, i) { if (i % step === 0) g += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#64748b">' + months(p.date) + '</text>'; });
+      if (benMonths > 0 && benMonths < pts.length - 1) g += '<line x1="' + x(benMonths) + '" x2="' + x(benMonths) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-dasharray="4 4"/><text x="' + (x(benMonths) + 5) + '" y="' + (T + 10) + '" font-size="11" fill="#475569">Benefits end</text>';
+      var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.bal).toFixed(1); }).join(' ');
+      var area = line + ' L' + x(pts.length - 1) + ' ' + y(Math.max(0, minB)) + ' L' + x(0) + ' ' + y(Math.max(0, minB)) + ' Z';
+      g += '<clipPath id="cxAbove"><rect x="0" y="0" width="' + W + '" height="' + y(0) + '"/></clipPath><path d="' + area + '" fill="#14b8a6" fill-opacity=".14" clip-path="url(#cxAbove)"/><path d="' + line + '" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+      g += '<line id="cxHair" y1="' + T + '" y2="' + (H - B) + '" stroke="#0f172a" stroke-width="1" visibility="hidden"/><circle id="cxDot" r="5" fill="#0f766e" stroke="#fff" stroke-width="2" visibility="hidden"/>';
+      g += '<rect x="' + L + '" y="0" width="' + (W - L - R) + '" height="' + H + '" fill="transparent" id="cxHit"/>';
+      svg.innerHTML = '<title id="cxChartTitle">Money left at the end of each month</title>' + g;
+      var tip = document.getElementById('cxTip'), hit = document.getElementById('cxHit');
+      function move(ev) {
+        var r = svg.getBoundingClientRect(), px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) * W / r.width;
+        var i = Math.max(0, Math.min(pts.length - 1, Math.round((px - L) / (W - L - R) * (pts.length - 1)))), p = pts[i];
+        var hx = x(i), hy = y(p.bal);
+        var hair = document.getElementById('cxHair'), dot = document.getElementById('cxDot');
+        hair.setAttribute('x1', hx); hair.setAttribute('x2', hx); hair.setAttribute('visibility', 'visible');
+        dot.setAttribute('cx', hx); dot.setAttribute('cy', hy); dot.setAttribute('visibility', 'visible');
+        tip.hidden = false; tip.style.left = (hx / W * 100) + '%'; tip.style.top = (hy / H * 100) + '%';
+        tip.innerHTML = (i === 0 ? 'Today' : 'End of ' + p.date.toLocaleDateString(CUR[country][1], { month: 'long' })) + '<br><b>' + money(p.bal) + '</b>';
+      }
+      function leave() { tip.hidden = true; ['cxHair', 'cxDot'].forEach(function (id) { var el = document.getElementById(id); if (el) el.setAttribute('visibility', 'hidden'); }); }
+      hit.addEventListener('mousemove', move); hit.addEventListener('touchmove', move, { passive: true }); hit.addEventListener('mouseleave', leave);
+    }
+    // restore
+    var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!saved) { try { var old = JSON.parse(localStorage.getItem('ls_runway') || 'null'); if (old) saved = { savings: old.save, severance: old.sev, benefit: old.ui, benefitWeeks: old.weeks || 26, misc: old.cost }; } catch (e) {} }
+    var c0 = (saved && saved.country) || (function () { try { return localStorage.getItem('ls_hc_country'); } catch (e) { return null; } })() || 'US';
+    if (saved) inputs.forEach(function (el) { var v = saved[el.dataset.k]; if (v === undefined || v === null) return; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; });
+    setCountry(c0);
+    form.addEventListener('input', calc); form.addEventListener('change', calc);
+    document.getElementById('cxCountry').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { setCountry(b.dataset.c); calc(); } });
+    document.getElementById('cxPrint').addEventListener('click', function () { document.getElementById('cxTableWrap').open = true; window.print(); });
+    document.getElementById('cxClear').addEventListener('click', function () { if (!confirm('Clear everything you’ve entered?')) return; inputs.forEach(function (el) { if (el.type === 'checkbox') el.checked = false; else if (el.dataset.k === 'benefitWeeks') el.value = 26; else if (el.dataset.k === 'trim') el.value = 0; else if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = ''; }); try { localStorage.removeItem(KEY); localStorage.removeItem('ls_runway'); } catch (e) {} calc(); });
+    calc();
+  })();
+  </script>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4 class="footer__heading">Get through it</h4>
+          <ul class="footer__list">
+            <li><a href="plan.html">Your deadlines and plan</a></li>
+            <li><a href="calculator.html">How long will my money last?</a></li>
+            <li><a href="offers.html">Our picks: best low-cost help</a></li>
+            <li><a href="plan.html#cover">Health coverage</a></li>
+            <li><a href="therapists.html">Affordable therapy</a></li>
+            <li><a href="mentors.html">Find a mentor</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Find work</h4>
+          <ul class="footer__list">
+            <li><a href="marketplace.html">Work Board: jobs and gigs</a></li>
+            <li><a href="jobs.html">Job boards</a></li>
+            <li><a href="tools.html">Job search tools</a></li>
+            <li><a href="communities.html">Communities</a></li>
+            <li><a href="blog.html">Stories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">In crisis right now?</h4>
+          <p class="footer__msg">In the US, call or text 988. Free, 24/7 and confidential. Elsewhere, call your local emergency number.</p>
+          <h4 class="footer__heading footer__heading--mt">About</h4>
+          <ul class="footer__list">
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="marketplace.html">Work Board</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; <span data-year>2026</span> Layoff Support, a Data and AI Consulting project. General information, not legal, medical or financial advice.</p>
+        <a href="index.html" class="logo footer__logo" aria-label="Layoff Support home">
+          <span class="logo__mark" aria-hidden="true"><img src="assets/img/logo.avif" alt="" /></span>
+          <span class="logo__text"><span>layoff</span><span>support</span></span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/script.js?v=202611282032"></script>
+  <script src="assets/subscribe.js?v=202611282032"></script>
+  <script src="assets/auth.js?v=202611282032"></script>
+  <script src="assets/calm.js?v=202611282032"></script>
+</body>
+</html>

@@ -59,7 +59,7 @@
     const PICK = {
       resume: ['Rewrite your bullets yourself, free', 'Copy our prompt into any free AI assistant. It tailors your bullets to a job without inventing anything.', '#pr-resume', 'Get the prompt'],
       interview: ['Practise out loud, free', 'Copy our mock-interview prompt into any free AI assistant and answer three questions out loud.', '#pr-interview', 'Get the prompt'],
-      money: ['See how long your money lasts', 'Our runway calculator works as you type, and nothing leaves your device.', '#runway-panel', 'Open the calculator'],
+      money: ['See how long your money lasts', 'Our runway calculator works as you type, and nothing leaves your device.', 'calculator.html', 'Open the calculator'],
     };
     const pk = PICK[task];
     if (pk) grid.insertAdjacentHTML('beforeend', '<a class="tm-pick" href="' + pk[2] + '"><span class="tm-pick__label">Our free pick</span><b>' + esc(pk[0]) + '</b><span>' + esc(pk[1]) + '</span><span class="tm-pick__go">' + esc(pk[3]) + ' &darr;</span></a>');
