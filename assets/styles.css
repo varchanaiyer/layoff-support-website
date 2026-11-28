@@ -3100,3 +3100,12 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 
 @media (max-width: 760px) { .footer__cols { grid-template-columns: 1fr 1fr; gap: 32px; } }
 @media (max-width: 480px) { .footer__cols { grid-template-columns: 1fr; gap: 28px; } }
+
+/* ---------- Small phones: never let anything push the page sideways ---------- */
+html, body { overflow-x: clip; }
+fieldset { min-width: 0; }
+img, video, svg, select, input, textarea { max-width: 100%; }
+.btn { max-width: 100%; }
+@media (max-width: 420px) {
+  .btn { white-space: normal; text-align: center; height: auto; }
+}

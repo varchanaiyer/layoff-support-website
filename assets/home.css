@@ -1134,3 +1134,9 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .h-photo figcaption { text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-style: italic; color: var(--ink-700, #334155); }
 @media (max-width: 900px) { .h-photo { max-width: 420px; margin-top: 28px; } }
 @media (max-width: 600px) { .h-photo img { border-radius: 22px; } .h-photo figcaption { font-size: 19px; } }
+
+/* Small phones: the country picker fits the screen */
+@media (max-width: 420px) {
+  .h-country__select { display: block; max-width: 100%; }
+  .h-country__select select { min-width: 0; width: 100%; }
+}
