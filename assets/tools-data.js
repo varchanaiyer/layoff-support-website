@@ -103,7 +103,7 @@ window.LS_TOOLS = [
   { id: 'monarch', name: 'Monarch', img: 'monarch', url: 'https://www.monarch.com/',
     tasks: ['money'], deals: ['code'], price: '$99.99/year',
     best: 'Links your bank and card accounts in one place, sorts your spending into categories, and helps you set a monthly budget.',
-    offer: { kind: 'code', label: 'Member code', text: '30% off a year of Monarch Core, so about $70 instead of $99.99.', code: 'WELCOME', how: 'For new members on the yearly Core plan, bought on monarch.com. The code can end at any time.' },
+    offer: { kind: 'code', label: 'Member code', text: '30% off a year of Monarch Core, so about $70 instead of $99.99.', codeB64: 'V0VMQ09NRQ==', how: 'For new members on the yearly Core plan, bought on monarch.com. The code can end at any time.' },
     review: { quote: 'Suddenly I’m really good at saving.', who: 'freemoneythanks', where: 'App Store review', source: 'https://apps.apple.com/us/app/id1459319842' },
     catch: 'Renews at the full price after the first year.' },
   { id: 'ynab', name: 'YNAB', img: 'ynab', url: 'https://www.ynab.com/',

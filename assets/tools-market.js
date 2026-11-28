@@ -20,8 +20,9 @@
     if (!t.offer) return '';
     // Codes are for members: signed-out visitors see a locked code that opens sign-in
     const signedIn = !!(window.LS && LS.user);
-    const code = !t.offer.code ? '' : signedIn
-      ? '<span class="tm-code"><b>' + esc(t.offer.code) + '</b><button type="button" class="tm-copy" data-code="' + esc(t.offer.code) + '">Copy</button></span>'
+    const raw = t.offer.code || (t.offer.codeB64 ? atob(t.offer.codeB64) : '');
+    const code = !(t.offer.code || t.offer.codeB64) ? '' : signedIn
+      ? '<span class="tm-code"><b>' + esc(raw) + '</b><button type="button" class="tm-copy" data-code="' + esc(raw) + '">Copy</button></span>'
       : '<a href="#" class="tm-reveal" data-require-signin="Sign in free to get member codes. No password needed.">Get the code &rarr;</a>';
     return '<div class="tm-offer tm-offer--' + esc(t.offer.kind || 'deal') + '"><p class="tm-offer__label">' + esc(t.offer.label || 'Deal') + '</p><p>' + esc(t.offer.text) + '</p>' + code +
       (t.offer.how ? '<p class="tm-offer__how">' + esc(t.offer.how) + '</p>' : '') + '</div>';
