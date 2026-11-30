@@ -26,6 +26,7 @@
     '.ls-sub[hidden],.ls-subcard[hidden]{display:none!important}' +
     '.ls-sub__title{margin:0 0 4px;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;color:#0f172a}' +
     '.ls-sub__text{margin:0 0 14px;font-size:15px;line-height:1.55;color:#475569;max-width:60ch}' +
+    '.ls-sub__form .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}' +
     '.ls-sub__form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}' +
     '.ls-sub__form input{flex:1 1 220px;min-width:0;max-width:340px;padding:12px 16px;border:1px solid #cbd5e1;border-radius:999px;font:inherit;font-size:15px;background:#fff}' +
     '.ls-sub__form input:focus{outline:2px solid #14b8a6;outline-offset:1px;border-color:#14b8a6}' +
