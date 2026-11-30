@@ -83,7 +83,14 @@
       let returning = false;
       const { data: legacy } = await client.rpc('my_legacy_member');
       if (legacy && legacy.length) { returning = true; first = legacy[0].first_name || first; }
-      await client.from('member_profiles').insert({ id: user.id, email: user.email, first_name: first, returning_member: returning });
+      const row = { id: user.id, email: user.email, first_name: first, returning_member: returning };
+      const came = cameFrom();
+      if (came) row.came_from = came;
+      let { error } = await client.from('member_profiles').insert(row);
+      if (error && came && /came_from/.test(error.message || '')) {   // column not added yet: save the profile without it
+        delete row.came_from;
+        ({ error } = await client.from('member_profiles').insert(row));
+      }
       try { sessionStorage.setItem('ls_open_checklist', '1'); } catch (e) {}
     } catch (e) { console.warn('Could not set up profile', e); }
   }
@@ -296,7 +303,20 @@
     s.className = 'ls-modal__status ' + (ok ? 'is-ok' : 'is-err');
   }
   let returnTo = null;
-  function returnUrl() { return returnTo || (location.origin + location.pathname + location.hash); }
+  // Which ad or site brought this visitor (set by subscribe.js from ?utm_source=, or carried back on a sign-in link as ?came=)
+  function cameFrom() {
+    try {
+      const q = new URLSearchParams(location.search).get('came');
+      if (q && /^[\w.:-]{1,80}$/.test(q)) return q;
+      return sessionStorage.getItem('ls_came_from');
+    } catch (e) { return null; }
+  }
+  function returnUrl() {
+    const base = returnTo || (location.origin + location.pathname + location.hash);
+    const came = cameFrom();
+    if (!came) return base;
+    try { const u = new URL(base); u.searchParams.set('came', came); return u.toString(); } catch (e) { return base; }
+  }
 
   function requireSignIn(reason, opts) {
     if (user) return Promise.resolve(user);
