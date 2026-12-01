@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Site stats · Layoff Support</title>
+<link rel="icon" href="assets/img/email/logo.png">
+<style>
+.viz-root{color-scheme:light;--bg:#f6f7f9;--surface-1:#ffffff;--line:#e8eaee;--grid:#eef0f3;--text-primary:#191919;--text-secondary:#666666;--series-1:#257de0;--series-1-wash:rgba(37,125,224,.10);--accent:#0f766e}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--bg:#111214;--surface-1:#191919;--line:#2a2c30;--grid:#24262a;--text-primary:#efefef;--text-secondary:#9c9c9c;--series-1:#338ced;--series-1-wash:rgba(51,140,237,.14);--accent:#2dd4bf}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.45 Inter,system-ui,-apple-system,sans-serif}
+.viz-root{background:var(--bg);color:var(--text-primary);min-height:100vh;padding:28px clamp(16px,4vw,48px) 60px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:20px}
+h1{font-size:22px;font-weight:700}
+.sub{color:var(--text-secondary);font-size:13px}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:var(--surface-1);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--text-secondary);font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-1)}
+.btn{border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpi .label{font-size:13px;color:var(--text-secondary);font-weight:600}
+.kpi .val{font-size:34px;font-weight:700;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .note{font-size:12.5px;color:var(--text-secondary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;margin-top:12px}
+h2{font-size:15px;font-weight:700}
+h2 + .sub{margin-bottom:14px}
+.chart{position:relative;height:230px}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--text-primary);color:var(--surface-1);font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.row .name{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .fig{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.row .fig small{color:var(--text-secondary);font-weight:500}
+.bar{grid-column:1/-1;height:8px;background:var(--grid);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--series-1);border-radius:0 4px 4px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--text-secondary);font-weight:600;font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:right}
+.empty{color:var(--text-secondary);font-size:14px;padding:18px 0}
+.msg{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:12px;padding:12px 16px;margin-bottom:12px;font-size:14px}
+</style></head>
+<body><div class="viz-root">
+<header>
+  <div><h1>Layoff Support · site stats</h1><div class="sub" id="updated">Loading…</div></div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Date range">
+      <button data-r="1" aria-pressed="false">Today</button><button data-r="7" aria-pressed="true">7 days</button><button data-r="30" aria-pressed="false">30 days</button>
+    </div>
+    <button class="btn" id="refresh">Refresh</button>
+  </div>
+</header>
+<div class="msg" id="msg" hidden></div>
+
+<section class="kpis">
+  <div class="card kpi"><div class="label">Visits</div><div class="val" id="kVisits">–</div><div class="note">people arriving (first page of a visit)</div></div>
+  <div class="card kpi"><div class="label">Page views</div><div class="val" id="kViews">–</div><div class="note" id="kPer">–</div></div>
+  <div class="card kpi"><div class="label">From ads &amp; links</div><div class="val" id="kTagged">–</div><div class="note">visits with a campaign tag</div></div>
+  <div class="card kpi"><div class="label">On a phone</div><div class="val" id="kMobile">–</div><div class="note">share of visits</div></div>
+  <div class="card kpi"><div class="label">Email sign-ups</div><div class="val" id="kSignups">–</div><div class="note">all time, all sources</div></div>
+</section>
+
+<section class="card">
+  <h2>Visits per day</h2><div class="sub">Last 30 days, Berlin time. Hover a day for numbers.</div>
+  <div class="chart" id="daily"></div>
+</section>
+
+<section class="grid">
+  <div class="card"><h2>Top pages</h2><div class="sub">Views in the selected range</div><div class="list" id="pages"></div></div>
+  <div class="card"><h2>Where visitors come from</h2><div class="sub">Visits by campaign tag in the link (e.g. reddit:layoffs). Sign-ups are all time.</div>
+    <table><thead><tr><th>Source</th><th class="n">Visits</th><th class="n">Sign-ups</th><th class="n">Rate</th></tr></thead><tbody id="sources"></tbody></table></div>
+  <div class="card"><h2>Referring websites</h2><div class="sub">Visits from other sites, without a campaign tag</div><div class="list" id="refs"></div></div>
+  <div class="card"><h2>Entry pages</h2><div class="sub">Where visits start</div><div class="list" id="entries"></div></div>
+</section>
+</div>
+<script>
+(function () {
+  // This browser is the owner's: don't count its visits on the site
+  try { localStorage.setItem('ls_no_count', '1'); } catch (e) {}
+  const URL_ = 'https://iqhxtedptrjaftdunuwh.supabase.co/rest/v1/rpc/';
+  const KEY = 'sb_publishable_eD-Ky1DweJKb4NMuVr_XPw_fRqHqF1f';
+  let rows = [], signups = [], range = 7;
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const berlinDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(d);
+  const call = (fn) => fetch(URL_ + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' }).then((r) => r.json());
+
+  async function load() {
+    $('updated').textContent = 'Loading…';
+    try {
+      const [pv, su] = await Promise.all([call('page_view_stats'), call('email_signup_sources')]);
+      if (!Array.isArray(pv)) throw new Error(pv && pv.message || 'not ready');
+      rows = pv; signups = Array.isArray(su) ? su : [];
+      $('msg').hidden = true;
+      render();
+      $('updated').textContent = 'Live · updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' · refreshes every minute';
+    } catch (e) {
+      $('msg').hidden = false;
+      $('msg').textContent = /page_view_stats/.test(String(e.message)) ? 'Visit counting isn’t switched on yet: run page-views.sql in Supabase, then refresh.' : 'Couldn’t load the numbers just now. Try Refresh.';
+      $('updated').textContent = '';
+    }
+  }
+
+  function inRange(r) {
+    const days = [];
+    for (let i = 0; i < range; i++) days.push(berlinDay(new Date(Date.now() - i * 86400000)));
+    return days.includes(r.day);
+  }
+  const sum = (arr, k) => arr.reduce((a, r) => a + Number(r[k] || 0), 0);
+  function group(arr, key, k) {
+    const m = new Map();
+    for (const r of arr) m.set(r[key], (m.get(r[key]) || 0) + Number(r[k] || 0));
+    return [...m.entries()].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  }
+  function meterList(el, entries, unit, limit) {
+    if (!entries.length) { el.innerHTML = '<div class="empty">Nothing yet in this range.</div>'; return; }
+    const max = entries[0][1];
+    el.innerHTML = entries.slice(0, limit || 8).map(([name, v]) =>
+      '<div class="row"><span class="name">' + esc(name) + '</span><span class="fig">' + fmt(v) + ' <small>' + unit + '</small></span>' +
+      '<span class="bar"><i style="width:' + Math.max(2, (v / max) * 100) + '%"></i></span></div>').join('');
+  }
+
+  function render() {
+    const cur = rows.filter(inRange);
+    const visits = sum(cur, 'visits'), views = sum(cur, 'views');
+    $('kVisits').textContent = fmt(visits);
+    $('kViews').textContent = fmt(views);
+    $('kPer').textContent = visits ? (views / visits).toFixed(1) + ' pages per visit' : 'pages viewed';
+    const tagged = sum(cur.filter((r) => r.came_from !== 'direct'), 'visits');
+    $('kTagged').textContent = fmt(tagged);
+    const mob = sum(cur.filter((r) => r.device === 'mobile'), 'visits');
+    $('kMobile').textContent = visits ? Math.round((mob / visits) * 100) + '%' : '–';
+    const realSign = signups.filter((s) => !/^test:/.test(s.came_from));
+    $('kSignups').textContent = fmt(sum(realSign, 'signups'));
+
+    meterList($('pages'), group(cur, 'path', 'views'), 'views');
+    meterList($('entries'), group(cur, 'path', 'visits'), 'visits');
+    meterList($('refs'), group(cur.filter((r) => r.referrer !== '-' && r.came_from === 'direct'), 'referrer', 'visits'), 'visits');
+
+    const bySrc = new Map(group(cur, 'came_from', 'visits'));
+    const suBy = new Map();
+    for (const s of realSign) { const k = s.came_from || 'direct'; suBy.set(k, (suBy.get(k) || 0) + Number(s.signups || 0)); }
+    for (const k of suBy.keys()) if (!bySrc.has(k)) bySrc.set(k, 0);
+    const srcRows = [...bySrc.entries()].sort((a, b) => b[1] - a[1] || (suBy.get(b[0]) || 0) - (suBy.get(a[0]) || 0));
+    $('sources').innerHTML = srcRows.length ? srcRows.map(([k, v]) => {
+      const s = suBy.get(k) || 0;
+      return '<tr><td>' + esc(k) + '</td><td class="n">' + fmt(v) + '</td><td class="n">' + fmt(s) + '</td><td class="n">' + (v ? ((s / v) * 100).toFixed(1) + '%' : '–') + '</td></tr>';
+    }).join('') : '<tr><td colspan="4" class="empty">Nothing yet in this range.</td></tr>';
+
+    drawDaily();
+  }
+
+  function drawDaily() {
+    const el = $('daily');
+    const days = []; for (let i = 29; i >= 0; i--) days.push(berlinDay(new Date(Date.now() - i * 86400000)));
+    const byDay = new Map(group(rows, 'day', 'visits')), viewsDay = new Map(group(rows, 'day', 'views'));
+    const vals = days.map((d) => byDay.get(d) || 0);
+    const W = el.clientWidth || 800, H = el.clientHeight || 230, padL = 40, padB = 26, padT = 10;
+    const max = Math.max(4, ...vals);
+    const raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+    const top = Math.ceil(max / step) * step;
+    const y = (v) => padT + (H - padT - padB) * (1 - v / top);
+    const band = (W - padL) / days.length, bw = Math.min(24, band - 2);
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Visits per day, last 30 days">';
+    for (let t = 0; t <= top; t += step) svg += '<line x1="' + padL + '" x2="' + W + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="var(--grid)" stroke-width="1"/><text x="' + (padL - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" font-size="11" fill="var(--text-secondary)">' + fmt(t) + '</text>';
+    days.forEach((d, i) => {
+      const v = vals[i], x = padL + i * band + (band - bw) / 2, yy = y(v), h = (H - padB) - yy;
+      if (v > 0) { const r = Math.min(4, h); svg += '<path d="M' + x + ' ' + (H - padB) + 'V' + (yy + r) + 'q0 -' + r + ' ' + r + ' -' + r + 'H' + (x + bw - r) + 'q' + r + ' 0 ' + r + ' ' + r + 'V' + (H - padB) + 'Z" fill="var(--series-1)"/>'; }
+      svg += '<rect x="' + (padL + i * band) + '" y="' + padT + '" width="' + band + '" height="' + (H - padT - padB) + '" fill="transparent" data-i="' + i + '"/>';
+      if (i % 7 === 2 || i === days.length - 1) svg += '<text x="' + (x + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--text-secondary)">' + new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '</text>';
+    });
+    svg += '<line x1="' + padL + '" x2="' + W + '" y1="' + (H - padB) + '" y2="' + (H - padB) + '" stroke="var(--line)" stroke-width="1"/></svg><div class="tip"></div>';
+    el.innerHTML = svg;
+    const tip = el.querySelector('.tip');
+    el.querySelectorAll('rect[data-i]').forEach((r) => {
+      r.addEventListener('mouseenter', () => {
+        const i = +r.dataset.i, d = days[i];
+        tip.textContent = new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + fmt(vals[i]) + ' visits · ' + fmt(viewsDay.get(d) || 0) + ' views';
+        tip.style.left = (padL + i * band + band / 2) / W * 100 + '%'; tip.style.top = y(vals[i]) + 'px'; tip.style.opacity = 1;
+      });
+      r.addEventListener('mouseleave', () => { tip.style.opacity = 0; });
+    });
+  }
+
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+    range = +b.dataset.r;
+    document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  $('refresh').addEventListener('click', load);
+  window.addEventListener('resize', () => rows.length && drawDaily());
+  setInterval(load, 60000);
+  load();
+})();
+</script>
+</body></html>

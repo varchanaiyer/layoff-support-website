@@ -20,15 +20,19 @@
   } catch (e) {}
   // Private visit counter: page, day, ad tag and referring site only. No cookies, no IP, no IDs.
   try {
-    if (!navigator.webdriver && /^(layoff\.support|www\.layoff\.support)$/.test(location.hostname)) {
+    if (!navigator.webdriver && !localStorage.getItem('ls_no_count') && /^(layoff\.support|www\.layoff\.support)$/.test(location.hostname)) {
       const first = !sessionStorage.getItem('ls_visit');
-      if (first) sessionStorage.setItem('ls_visit', '1');
+      if (first) {
+        sessionStorage.setItem('ls_visit', '1');
+        const q = new URLSearchParams(location.search), src = q.get('utm_source');   // includes our own emails, for visit counts only
+        if (src) sessionStorage.setItem('ls_visit_src', (src + (q.get('utm_campaign') ? ':' + q.get('utm_campaign') : '')).slice(0, 80));
+      }
       let ref = null;
       try { const h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; if (h && !/layoff\.support$/.test(h)) ref = h.slice(0, 80); } catch (e) {}
       fetch('https://iqhxtedptrjaftdunuwh.supabase.co/rest/v1/page_views', {
         method: 'POST', keepalive: true,
         headers: { apikey: 'sb_publishable_eD-Ky1DweJKb4NMuVr_XPw_fRqHqF1f', 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify({ path: (location.pathname || '/').slice(0, 80), came_from: sessionStorage.getItem('ls_came_from'), referrer: ref,
+        body: JSON.stringify({ path: (location.pathname || '/').slice(0, 80), came_from: sessionStorage.getItem('ls_visit_src') || sessionStorage.getItem('ls_came_from'), referrer: ref,
           device: matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop', first_page: first }),
       }).catch(() => {});
     }
