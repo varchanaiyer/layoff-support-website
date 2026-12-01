@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 6 a.m. Wall · Layoff Support</title>
+  <meta name="description" content="Nobody should find out from a 6 a.m. email. Leave an anonymous note for someone who was laid off, or say how you found out." />
+  <meta property="og:title" content="The 6 a.m. Wall: nobody should find out from a 6 a.m. email" />
+  <meta property="og:description" content="Nobody should find out from a 6 a.m. email. Leave an anonymous note for someone who was laid off, or say how you found out." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://layoff.support/wall.html" />
+  <meta property="og:site_name" content="Layoff Support" />
+  <meta property="og:image" content="https://layoff.support/assets/img/og-image.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Hands from different people making a heart together, next to the words: A layoff is a company decision, not a verdict on you." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://layoff.support/assets/img/og-image.jpg?v=2" />
+  <link rel="icon" href="assets/img/logo.avif" />
+  <link rel="stylesheet" href="assets/styles.css?v=202611282242" />
+  <link rel="stylesheet" href="assets/home.css?v=202611282242" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="logo" aria-label="Layoff Support home">
+        <span class="logo__mark" aria-hidden="true"><img src="assets/img/logo.avif" alt="" /></span>
+        <span class="logo__text"><span>layoff</span><span>support</span></span>
+      </a>
+      <button class="site-nav__toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="plan.html">Your plan</a>
+        <a href="offers.html">Get help</a>
+        <a href="jobs.html">Find work</a>
+        <a href="marketplace.html" class="btn btn--primary btn--sm site-nav__cta">Work Board</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container page__narrow wl-page">
+      <p class="h-eyebrow">The 6 a.m. Wall</p>
+      <h1>Nobody should find out from a 6 a.m. email.</h1>
+      <p class="wl-lead">This year, a lot of people learned they'd lost their job from a message that arrived before breakfast. This wall is for them, and for everyone who's angry that it happened.</p>
+
+      <section class="wl-card" id="wlForm" aria-labelledby="wlFormTitle">
+        <h2 class="wl-h2" id="wlFormTitle">Pin a note</h2>
+        <div class="wl-who" role="radiogroup" aria-label="Who's writing">
+          <button type="button" role="radio" aria-checked="true" data-kind="support">It didn't happen to me, but I'm angry it happened to them</button>
+          <button type="button" role="radio" aria-checked="false" data-kind="happened">It happened to me</button>
+        </div>
+        <p class="wl-prompt" id="wlPrompt">Write a note to someone who woke up to that email.</p>
+        <div class="wl-starters" id="wlStarters"></div>
+        <form id="wlNote" novalidate>
+          <label class="sr-only" for="wlBody">Your note</label>
+          <textarea id="wlBody" maxlength="280" rows="4" placeholder="To whoever woke up to that email…" required></textarea>
+          <div class="wl-row">
+            <span class="wl-rules">Anonymous. No names of people or companies, and no links. Notes appear after a quick check.</span>
+            <span class="wl-count" id="wlCount">0 / 280</span>
+          </div>
+          <p class="wl-err" id="wlErr" role="alert" hidden></p>
+          <button type="submit" class="btn btn--primary" id="wlSend">Pin my note</button>
+        </form>
+        <div class="wl-thanks" id="wlThanks" hidden>
+          <p class="wl-thanks__title">Thank you. Your note is pinned.</p>
+          <p>It will show on the wall once we've checked it, usually within a day. While you're here, one more thing that helps:</p>
+          <p><a class="btn btn--primary" href="share.html?utm_source=wall&amp;utm_campaign=6am">Send Layoff Support to someone it happened to</a></p>
+          <button type="button" class="wl-again" id="wlAgain">Write another note</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="wlWallTitle">
+        <div class="wl-wallhead">
+          <h2 class="wl-h2" id="wlWallTitle">The wall</h2>
+          <div class="wl-filter" role="group" aria-label="Show notes">
+            <button type="button" data-f="all" aria-pressed="true">All</button>
+            <button type="button" data-f="support" aria-pressed="false">Notes of support</button>
+            <button type="button" data-f="happened" aria-pressed="false">How people found out</button>
+          </div>
+        </div>
+        <div class="wl-wall" id="wlWall" aria-live="polite"><p class="wl-empty">Loading notes…</p></div>
+      </section>
+
+      <section class="wl-help" aria-labelledby="wlHelpTitle">
+        <h2 class="wl-h2" id="wlHelpTitle">Turn the anger into help</h2>
+        <div class="wl-also">
+          <div><b>Know someone it happened to?</b><span>Send them a kind message and a link to free help with deadlines, health cover and money.</span><a href="share.html?utm_source=wall&amp;utm_campaign=6am">Send them help &rarr;</a></div>
+          <div><b>Been through a layoff yourself?</b><span>Mentor someone a few weeks behind you. As little as 15 minutes a month.</span><a href="mentor.html?utm_source=wall&amp;utm_campaign=6am">Become a mentor &rarr;</a></div>
+          <div><b>Woke up to that email?</b><span>Get a free plan for your first 30 days. No account needed.</span><a href="plan.html?utm_source=wall&amp;utm_campaign=6am">Get my free plan &rarr;</a></div>
+        </div>
+      </section>
+
+      <p class="wl-crisis">If you're struggling right now, you don't have to carry it alone. In the US, call or text <a href="tel:988">988</a>, any time. Elsewhere, <a href="https://findahelpline.com" target="_blank" rel="noopener">find a free helpline in your country</a>.</p>
+    </div>
+  </main>
+
+  <style>
+    .wl-lead { font-size: 18px; line-height: 1.6; color: #334155; margin-bottom: 26px; }
+    .wl-h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 1.1; margin: 0 0 14px; color: #0f172a; }
+    .wl-card { margin: 0 0 40px; padding: 24px; border-radius: 20px; background: linear-gradient(135deg, #fffbeb, #f0fdfa); border: 1px solid #e2e8f0; }
+    .wl-who { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .wl-who button, .wl-filter button { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; text-align: left; }
+    .wl-who button[aria-checked="true"], .wl-filter button[aria-pressed="true"] { border-color: #0f766e; background: #0f766e; color: #fff; }
+    .wl-prompt { margin: 0 0 10px; font-size: 16px; color: #0f172a; font-weight: 600; }
+    .wl-starters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .wl-starters button { font: inherit; font-size: 13.5px; padding: 6px 12px; border-radius: 999px; border: 1px dashed #99f6e4; background: #f0fdfa; color: #0f766e; cursor: pointer; }
+    #wlBody { display: block; width: 100%; padding: 16px 18px; border-radius: 14px; border: 1px solid #cbd5e1; background: #fff; font: inherit; font-size: 17px; line-height: 1.5; color: #0f172a; resize: vertical; }
+    #wlBody:focus { outline: 2px solid #14b8a6; outline-offset: 1px; }
+    .wl-row { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0 14px; font-size: 13px; color: #64748b; }
+    .wl-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .wl-err { margin: 0 0 12px; color: #be123c; font-size: 14px; }
+    .wl-thanks__title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; color: #0f766e; margin: 0 0 6px; }
+    .wl-thanks p { color: #334155; line-height: 1.6; }
+    .wl-again { margin-top: 6px; font: inherit; font-size: 14px; color: #0f766e; background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0; }
+    .wl-wallhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .wl-wallhead .wl-h2 { margin: 0; }
+    .wl-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+    .wl-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 18px; margin-bottom: 44px; }
+    .wl-note { min-height: 160px; padding: 18px 18px 14px; font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive; font-size: 23px; line-height: 1.2; color: #1e293b; box-shadow: 0 10px 22px rgba(15, 23, 42, .10); display: flex; flex-direction: column; justify-content: space-between; word-break: break-word; }
+    .wl-note small { font-family: Inter, system-ui, sans-serif; font-size: 11.5px; color: #64748b; margin-top: 12px; }
+    .wl-empty { grid-column: 1 / -1; color: #64748b; padding: 20px 0; }
+    .wl-also { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; margin-bottom: 30px; }
+    .wl-also div { display: grid; gap: 6px; padding: 20px; border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; align-content: start; }
+    .wl-also b { color: #0f172a; } .wl-also span { color: #475569; font-size: 15px; line-height: 1.5; } .wl-also a { color: #0f766e; font-weight: 600; text-decoration: none; }
+    .wl-crisis { font-size: 14px; color: #64748b; line-height: 1.6; } .wl-crisis a { color: #0f766e; }
+    @media (prefers-reduced-motion: no-preference) { .wl-note { transition: transform .2s ease; } .wl-note:hover { transform: rotate(0deg) scale(1.02) !important; } }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap">
+  <script>
+    (function () {
+      var API = 'https://iqhxtedptrjaftdunuwh.supabase.co/rest/v1/';
+      var KEY = 'sb_publishable_eD-Ky1DweJKb4NMuVr_XPw_fRqHqF1f';
+      var H = { apikey: KEY, 'Content-Type': 'application/json' };
+      var PROMPTS = {
+        support: { q: 'Write a note to someone who woke up to that email.', ph: 'To whoever woke up to that email…',
+          starters: ['To whoever woke up to that email…', 'It wasn’t about you.', 'You deserved a conversation, not', 'I’m angry this happened to you because'] },
+        happened: { q: 'How did you find out? What do you wish they’d done differently?', ph: 'I found out when…',
+          starters: ['I found out when', 'My badge stopped working and', 'What I wish they’d done:', 'What helped me that week:'] },
+      };
+      var COLORS = ['#fef3c7', '#ccfbf1', '#fecdd3', '#ddd6fe', '#bbf7d0', '#e0f2fe'];
+      var kind = 'support', filter = 'all', notes = [];
+      var body = document.getElementById('wlBody'), count = document.getElementById('wlCount'), err = document.getElementById('wlErr');
+
+      function setKind(k) {
+        kind = k;
+        document.querySelectorAll('.wl-who button').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.kind === k)); });
+        document.getElementById('wlPrompt').textContent = PROMPTS[k].q;
+        body.placeholder = PROMPTS[k].ph;
+        var box = document.getElementById('wlStarters'); box.replaceChildren();
+        PROMPTS[k].starters.forEach(function (s) {
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = s;
+          b.addEventListener('click', function () { body.value = s + (/[…:]$/.test(s) ? ' ' : ' '); body.focus(); upd(); });
+          box.appendChild(b);
+        });
+      }
+      function upd() { count.textContent = body.value.length + ' / 280'; }
+      document.querySelectorAll('.wl-who button').forEach(function (b) { b.addEventListener('click', function () { setKind(b.dataset.kind); }); });
+      body.addEventListener('input', upd);
+
+      function cameFrom() { try { return sessionStorage.getItem('ls_visit_src') || sessionStorage.getItem('ls_came_from'); } catch (e) { return null; } }
+      document.getElementById('wlNote').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var t = body.value.trim();
+        err.hidden = true;
+        if (t.length < 3) { err.textContent = 'Write a few words first.'; err.hidden = false; return; }
+        if (/(https?:\/\/|www\.|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|(^|\s)@[a-z0-9_]{2,})/i.test(t)) { err.textContent = 'Please leave out links, email addresses and @handles. The wall is anonymous.'; err.hidden = false; return; }
+        var btn = document.getElementById('wlSend'); btn.disabled = true;
+        fetch(API + 'wall_notes', { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, H),
+          body: JSON.stringify({ kind: kind, body: t, came_from: cameFrom() }) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); document.getElementById('wlNote').hidden = true; document.getElementById('wlThanks').hidden = false; })
+          .catch(function () { err.textContent = 'That didn’t go through. Please try again in a moment.'; err.hidden = false; })
+          .then(function () { btn.disabled = false; });
+      });
+      document.getElementById('wlAgain').addEventListener('click', function () {
+        body.value = ''; upd(); document.getElementById('wlThanks').hidden = true; document.getElementById('wlNote').hidden = false; body.focus();
+      });
+
+      function render() {
+        var wall = document.getElementById('wlWall');
+        var list = notes.filter(function (n) { return filter === 'all' || n.kind === filter; });
+        if (!list.length) {
+          var p = document.createElement('p'); p.className = 'wl-empty';
+          p.textContent = notes.length ? 'No notes of this kind yet.' : 'No notes yet. Yours could be the first one on the wall.';
+          wall.replaceChildren(p); return;
+        }
+        wall.replaceChildren.apply(wall, list.map(function (n) {
+          var d = document.createElement('div'); d.className = 'wl-note';
+          d.style.background = COLORS[n.id % COLORS.length];
+          d.style.transform = 'rotate(' + (((n.id * 37) % 7) - 3) * 0.6 + 'deg)';
+          var t = document.createElement('span'); t.textContent = n.body;
+          var s = document.createElement('small'); s.textContent = n.kind === 'happened' ? 'How they found out' : 'A note of support';
+          d.append(t, s); return d;
+        }));
+      }
+      document.querySelectorAll('.wl-filter button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          filter = b.dataset.f;
+          document.querySelectorAll('.wl-filter button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          render();
+        });
+      });
+      fetch(API + 'rpc/wall_notes_public', { method: 'POST', headers: H, body: '{}' })
+        .then(function (r) { return r.json(); })
+        .then(function (rows) { notes = Array.isArray(rows) ? rows : []; render(); })
+        .catch(function () { notes = []; render(); });
+
+      setKind('support'); upd();
+    })();
+  </script>
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4 class="footer__heading">Get through it</h4>
+          <ul class="footer__list">
+            <li><a href="plan.html">Your deadlines and plan</a></li>
+            <li><a href="calculator.html">How long will my money last?</a></li>
+            <li><a href="offers.html">Our picks: best low-cost help</a></li>
+            <li><a href="plan.html#cover">Health coverage</a></li>
+            <li><a href="therapists.html">Affordable therapy</a></li>
+            <li><a href="mentors.html">Find a mentor</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Find work</h4>
+          <ul class="footer__list">
+            <li><a href="marketplace.html">Work Board: jobs and gigs</a></li>
+            <li><a href="jobs.html">Job boards</a></li>
+            <li><a href="tools.html">Job search tools</a></li>
+            <li><a href="communities.html">Communities</a></li>
+            <li><a href="blog.html">Stories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">In crisis right now?</h4>
+          <p class="footer__msg">In the US, call or text 988. Free, 24/7 and confidential. Elsewhere, call your local emergency number.</p>
+          <h4 class="footer__heading footer__heading--mt">About</h4>
+          <ul class="footer__list">
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="marketplace.html">Work Board</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; <span data-year>2026</span> Layoff Support, a Data and AI Consulting project. General information, not legal, medical or financial advice.</p>
+        <a href="index.html" class="logo footer__logo" aria-label="Layoff Support home">
+          <span class="logo__mark" aria-hidden="true"><img src="assets/img/logo.avif" alt="" /></span>
+          <span class="logo__text"><span>layoff</span><span>support</span></span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/script.js?v=202611282242"></script>
+  <script src="assets/subscribe.js?v=202612011609"></script>
+  <script src="assets/auth.js?v=202612011609"></script>
+  <script src="assets/calm.js?v=202611282242"></script>
+</body>
+</html>

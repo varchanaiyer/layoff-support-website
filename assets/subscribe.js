@@ -153,6 +153,7 @@
     'calculator.html': [['letters', 0.6], ['plan', 0.9]],
     'share.html': [['letters', 0.6]],
     'mentor.html': [['letters', 0.7]],
+    'wall.html': [['plan', 0.85]],
     '*': [['letters', 0.45], ['plan', 0.85]],
   };
 
