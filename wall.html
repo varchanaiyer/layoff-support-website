@@ -141,6 +141,17 @@
           starters: ['I found out when', 'My badge stopped working and', 'What I wish they’d done:', 'What helped me that week:'] },
       };
       var COLORS = ['#fef3c7', '#ccfbf1', '#fecdd3', '#ddd6fe', '#bbf7d0', '#e0f2fe'];
+      // Starter notes, written by the Layoff Support team and labelled that way on the wall.
+      var STARTERS = [
+        'To whoever woke up to that email: it wasn’t about you. It was a spreadsheet decision made by people who never met you.',
+        'You deserved a conversation, not a 6 a.m. notification.',
+        'Take today off from being productive. Eat something. Call one person. The job search can wait until tomorrow.',
+        'A layoff is a company decision, not a verdict on you.',
+        'If your laptop logged you out before you finished your coffee, that says something about them, not you.',
+        'Before you sign anything, check your severance and health cover dates. You have more time than it feels like.',
+        'People you worked with remember your work. Message them. Most will want to help.',
+        'It’s okay to be angry. It’s okay to be relieved. It’s okay to be both before lunch.'
+      ].map(function (b, i) { return { id: -(i + 1), kind: 'support', body: b, team: true }; });
       var kind = 'support', filter = 'all', notes = [];
       var body = document.getElementById('wlBody'), count = document.getElementById('wlCount'), err = document.getElementById('wlErr');
 
@@ -180,18 +191,19 @@
 
       function render() {
         var wall = document.getElementById('wlWall');
-        var list = notes.filter(function (n) { return filter === 'all' || n.kind === filter; });
+        var list = notes.concat(STARTERS).filter(function (n) { return filter === 'all' || n.kind === filter; });
         if (!list.length) {
           var p = document.createElement('p'); p.className = 'wl-empty';
-          p.textContent = notes.length ? 'No notes of this kind yet.' : 'No notes yet. Yours could be the first one on the wall.';
+          p.textContent = filter === 'happened' ? 'No stories yet. If it happened to you, yours could be the first.' : 'No notes of this kind yet.';
           wall.replaceChildren(p); return;
         }
         wall.replaceChildren.apply(wall, list.map(function (n) {
           var d = document.createElement('div'); d.className = 'wl-note';
-          d.style.background = COLORS[n.id % COLORS.length];
-          d.style.transform = 'rotate(' + (((n.id * 37) % 7) - 3) * 0.6 + 'deg)';
+          var k = Math.abs(n.id) + (n.team ? 3 : 0);
+          d.style.background = COLORS[k % COLORS.length];
+          d.style.transform = 'rotate(' + (((k * 37) % 7) - 3) * 0.6 + 'deg)';
           var t = document.createElement('span'); t.textContent = n.body;
-          var s = document.createElement('small'); s.textContent = n.kind === 'happened' ? 'How they found out' : 'A note of support';
+          var s = document.createElement('small'); s.textContent = n.team ? 'From the Layoff Support team' : n.kind === 'happened' ? 'How they found out' : 'A note of support';
           d.append(t, s); return d;
         }));
       }
