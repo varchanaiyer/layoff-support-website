@@ -18,6 +18,21 @@
       sessionStorage.setItem('ls_came_from', (src + (q.get('utm_campaign') ? ':' + q.get('utm_campaign') : '')).slice(0, 80));
     }
   } catch (e) {}
+  // Private visit counter: page, day, ad tag and referring site only. No cookies, no IP, no IDs.
+  try {
+    if (!navigator.webdriver && /^(layoff\.support|www\.layoff\.support)$/.test(location.hostname)) {
+      const first = !sessionStorage.getItem('ls_visit');
+      if (first) sessionStorage.setItem('ls_visit', '1');
+      let ref = null;
+      try { const h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; if (h && !/layoff\.support$/.test(h)) ref = h.slice(0, 80); } catch (e) {}
+      fetch('https://iqhxtedptrjaftdunuwh.supabase.co/rest/v1/page_views', {
+        method: 'POST', keepalive: true,
+        headers: { apikey: 'sb_publishable_eD-Ky1DweJKb4NMuVr_XPw_fRqHqF1f', 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ path: (location.pathname || '/').slice(0, 80), came_from: sessionStorage.getItem('ls_came_from'), referrer: ref,
+          device: matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop', first_page: first }),
+      }).catch(() => {});
+    }
+  } catch (e) {}
   const signedIn = () => !!(window.LS && window.LS.user);
 
   const css = document.createElement('style');
