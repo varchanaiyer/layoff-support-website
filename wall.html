@@ -44,12 +44,12 @@
     <div class="container page__narrow wl-page">
       <p class="h-eyebrow">The 6 a.m. Wall</p>
       <h1>Nobody should find out from a 6 a.m. email.</h1>
-      <p class="wl-lead">This year, a lot of people learned they'd lost their job from a message that arrived before breakfast. This wall is for them, and for everyone who's angry that it happened.</p>
+      <p class="wl-lead">This year, a lot of people learned they'd lost their job from a message that arrived before breakfast. This wall is for them, and for everyone who thinks we all deserve better than that.</p>
 
       <section class="wl-card" id="wlForm" aria-labelledby="wlFormTitle">
         <h2 class="wl-h2" id="wlFormTitle">Pin a note</h2>
         <div class="wl-who" role="radiogroup" aria-label="Who's writing">
-          <button type="button" role="radio" aria-checked="true" data-kind="support">It didn't happen to me, but I'm angry it happened to them</button>
+          <button type="button" role="radio" aria-checked="true" data-kind="support">It didn't happen to me, but I care that it happened to them</button>
           <button type="button" role="radio" aria-checked="false" data-kind="happened">It happened to me</button>
         </div>
         <p class="wl-prompt" id="wlPrompt">Write a note to someone who woke up to that email.</p>
@@ -85,7 +85,8 @@
       </section>
 
       <section class="wl-help" aria-labelledby="wlHelpTitle">
-        <h2 class="wl-h2" id="wlHelpTitle">Turn the anger into help</h2>
+        <h2 class="wl-h2" id="wlHelpTitle">We all deserve better than a 6 a.m. email</h2>
+        <p class="wl-crisis" style="margin:-6px 0 16px;font-size:16px;color:#475569">Everyone deserves a community, and a proper way through a layoff. That’s why Layoff Support exists.</p>
         <div class="wl-also">
           <div><b>Know someone it happened to?</b><span>Send them a kind message and a link to free help with deadlines, health cover and money.</span><a href="share.html?utm_source=wall&amp;utm_campaign=6am">Send them help &rarr;</a></div>
           <div><b>Been through a layoff yourself?</b><span>Mentor someone a few weeks behind you. As little as 15 minutes a month.</span><a href="mentor.html?utm_source=wall&amp;utm_campaign=6am">Become a mentor &rarr;</a></div>
@@ -136,7 +137,7 @@
       var H = { apikey: KEY, 'Content-Type': 'application/json' };
       var PROMPTS = {
         support: { q: 'Write a note to someone who woke up to that email.', ph: 'To whoever woke up to that email…',
-          starters: ['To whoever woke up to that email…', 'It wasn’t about you.', 'You deserved a conversation, not', 'I’m angry this happened to you because'] },
+          starters: ['To whoever woke up to that email…', 'It wasn’t about you.', 'You deserved a conversation, not', 'I’m thinking of you because'] },
         happened: { q: 'How did you find out? What do you wish they’d done differently?', ph: 'I found out when…',
           starters: ['I found out when', 'My badge stopped working and', 'What I wish they’d done:', 'What helped me that week:'] },
       };
@@ -145,7 +146,7 @@
       var STARTERS = [
         'To whoever woke up to that email: it wasn’t about you. It was a spreadsheet decision made by people who never met you.',
         'Take today off from being productive. Eat something. Call one person. The job search can wait until tomorrow.',
-        'It’s okay to be angry. It’s okay to be relieved. It’s okay to be both before lunch.'
+        'It’s okay to be frustrated. It’s okay to be relieved. It’s okay to feel both before lunch.'
       ].map(function (b, i) { return { id: -(i + 1), kind: 'support', body: b, team: true }; });
       var kind = 'support', filter = 'all', notes = [];
       var body = document.getElementById('wlBody'), count = document.getElementById('wlCount'), err = document.getElementById('wlErr');
