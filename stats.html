@@ -130,7 +130,7 @@ td.n,th.n{text-align:right}
   }
 
   function render() {
-    const all = rows.filter(inRange);
+    const all = rows.filter(inRange).filter((r) => !/^test:/.test(r.came_from || '') && !/^\/zz/.test(r.path));
     const stepRows = all.filter((r) => /^\/step\//.test(r.path));
     const cur = all.filter((r) => !/^\/step\//.test(r.path));
     const visits = sum(cur, 'visits'), views = sum(cur, 'views');
