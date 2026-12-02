@@ -68,6 +68,11 @@ td.n,th.n{text-align:right}
   <div class="chart" id="daily"></div>
 </section>
 
+<section class="card">
+  <h2>Plan page steps</h2><div class="sub">How far visitors get on /plan.html in the selected range. Counted once per page load, no personal data.</div>
+  <div class="list" id="funnel"></div>
+</section>
+
 <section class="grid">
   <div class="card"><h2>Top pages</h2><div class="sub">Views in the selected range</div><div class="list" id="pages"></div></div>
   <div class="card"><h2>Where visitors come from</h2><div class="sub">Visits by campaign tag in the link (e.g. reddit:layoffs). Sign-ups are all time.</div>
@@ -125,7 +130,9 @@ td.n,th.n{text-align:right}
   }
 
   function render() {
-    const cur = rows.filter(inRange);
+    const all = rows.filter(inRange);
+    const stepRows = all.filter((r) => /^\/step\//.test(r.path));
+    const cur = all.filter((r) => !/^\/step\//.test(r.path));
     const visits = sum(cur, 'visits'), views = sum(cur, 'views');
     $('kVisits').textContent = fmt(visits);
     $('kViews').textContent = fmt(views);
@@ -151,13 +158,22 @@ td.n,th.n{text-align:right}
       return '<tr><td>' + esc(k) + '</td><td class="n">' + fmt(v) + '</td><td class="n">' + fmt(s) + '</td><td class="n">' + (v ? ((s / v) * 100).toFixed(1) + '%' : '–') + '</td></tr>';
     }).join('') : '<tr><td colspan="4" class="empty">Nothing yet in this range.</td></tr>';
 
+    const planVisits = sum(cur.filter((r) => r.path === '/plan.html'), 'views');
+    const st = new Map(group(stepRows, 'path', 'views'));
+    const STEPS = [['Opened the plan page', planVisits], ['Scrolled halfway', st.get('/step/plan-scrolled-half') || 0],
+      ['Entered their last day', st.get('/step/plan-entered-date') || 0], ['Opened all deadlines', st.get('/step/plan-opened-deadlines') || 0],
+      ['Tapped the email box', st.get('/step/plan-email-tapped') || 0], ['Sent their email', st.get('/step/plan-email-sent') || 0]];
+    const top = STEPS[0][1] || 1;
+    $('funnel').innerHTML = STEPS.map(([n, v]) => '<div class="row"><span class="name">' + esc(n) + '</span><span class="fig">' + fmt(v) + ' <small>' + (STEPS[0][1] ? Math.round(v / top * 100) + '%' : '') + '</small></span><span class="bar"><i style="width:' + Math.max(2, v / top * 100) + '%"></i></span></div>').join('');
+
     drawDaily();
   }
 
   function drawDaily() {
     const el = $('daily');
     const days = []; for (let i = 29; i >= 0; i--) days.push(berlinDay(new Date(Date.now() - i * 86400000)));
-    const byDay = new Map(group(rows, 'day', 'visits')), viewsDay = new Map(group(rows, 'day', 'views'));
+    const pageRows = rows.filter((r) => !/^\/step\//.test(r.path));
+    const byDay = new Map(group(pageRows, 'day', 'visits')), viewsDay = new Map(group(pageRows, 'day', 'views'));
     const vals = days.map((d) => byDay.get(d) || 0);
     const W = el.clientWidth || 800, H = el.clientHeight || 230, padL = 40, padB = 26, padT = 10;
     const max = Math.max(4, ...vals);

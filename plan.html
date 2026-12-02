@@ -573,6 +573,22 @@ input[type=range]{width:100%;accent-color:var(--teal)}
   }
   function status(dd){ if(dd<0)return['done','Passed','c-done']; if(dd<=7)return['urgent',dd===0?'Today':dd+' days left','c-urgent']; if(dd<=21)return['soon',dd+' days left','c-soon']; return['',dd+' days left','c-ok'] }
 
+  /* Anonymous step counts (same counter as page visits: no cookies, no IPs; counted as views, never as visits) */
+  var STEPPED={};
+  function step(name){
+    if(STEPPED[name])return; STEPPED[name]=1;
+    try{
+      if(localStorage.getItem('ls_no_count'))return;
+      fetch('https://iqhxtedptrjaftdunuwh.supabase.co/rest/v1/page_views',{method:'POST',keepalive:true,
+        headers:{apikey:'sb_publishable_eD-Ky1DweJKb4NMuVr_XPw_fRqHqF1f','Content-Type':'application/json',Prefer:'return=minimal'},
+        body:JSON.stringify({path:'/step/plan-'+name,came_from:sessionStorage.getItem('ls_visit_src')||sessionStorage.getItem('ls_came_from'),referrer:null,
+          device:matchMedia('(max-width: 760px)').matches?'mobile':'desktop',first_page:false})}).catch(function(){});
+    }catch(e){}
+  }
+  window.addEventListener('scroll',function(){var h=document.documentElement;if(h.scrollTop+innerHeight>=h.scrollHeight*0.5)step('scrolled-half')},{passive:true});
+  document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('.ls-sub__form input'))step('email-tapped')});
+  document.addEventListener('submit',function(e){if(e.target.closest&&e.target.closest('.ls-sub__form'))step('email-sent')},true);
+  document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-go="clock"]');if(g)step('opened-deadlines')});
   function renderStart(items){
     var has=!!$('lastDay').value;
     $('startAsk').hidden=has; $('startOut').hidden=!has;
@@ -583,7 +599,7 @@ input[type=range]{width:100%;accent-color:var(--teal)}
   $('startGo').addEventListener('click',function(){
     var v=$('startDay').value; $('startErr').hidden=!!v; if(!v)return;
     $('lastDay').value=v; if(!$('sevDay').value)$('sevDay').value=v;
-    $('o40').checked=$('startO40').checked; renderClock();
+    $('o40').checked=$('startO40').checked; renderClock(); step('entered-date');
     $('startCard').scrollIntoView({behavior:'smooth',block:'start'});
   });
   $('startEdit').addEventListener('click',function(){
