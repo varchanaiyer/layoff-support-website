@@ -219,6 +219,17 @@ input[type=range]{width:100%;accent-color:var(--teal)}
   .dash__side-foot { margin-top: 16px !important; }
 }
 .hc-next{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border:1px dashed var(--line);border-radius:14px}.hc-next p{margin:0}
+  .start{border:2px solid #99f6e4;background:#f0fdfa}
+  .start h3{font-size:22px;margin-bottom:6px}
+  .start-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 12px}
+  .start-row input{flex:1 1 180px;min-height:48px;padding:10px 14px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;font-size:17px;background:#fff}
+  .start-row .btn{min-height:48px}
+  .start-err{color:#be123c;margin-top:8px}
+  .start-alt{margin-top:12px}.start-alt a{color:#0f766e;font-weight:600}
+  .start-list{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:8px}
+  .start-list li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #e2e8f0}
+  .start-list li .small{margin-left:auto}
+  .linkbtn{background:none;border:0;padding:0;font:inherit;font-size:14px;color:#0f766e;text-decoration:underline;cursor:pointer}
 </style>
   <meta property="og:title" content="Your plan — Layoff Support" />
   <meta property="og:description" content="Every deadline your layoff started, your health coverage options and people to talk to, in one place. Free, private, nothing leaves your browser." />
@@ -252,9 +263,28 @@ input[type=range]{width:100%;accent-color:var(--teal)}
     <!-- TODAY -->
     <section class="view" id="v-today">
       <div class="vhead">
-        <span class="eyebrow" id="dayLabel">Day 7</span>
+        <span class="eyebrow" id="dayLabel">Your plan</span>
         <h1 class="title">This is a company issue, not a you issue.</h1>
         <p class="sub">Here's what matters this week, and only that. Everything else can wait.</p>
+      </div>
+
+      <div class="panel start" id="startCard">
+        <div id="startAsk">
+          <h3 id="startQ">When was your last day of work?</h3>
+          <p class="small muted">If it hasn't happened yet, pick the date it will be. We'll work out your deadlines from it, right here in your browser.</p>
+          <div class="start-row">
+            <input type="date" id="startDay" aria-labelledby="startQ">
+            <button class="btn" id="startGo" type="button">Show my deadlines</button>
+          </div>
+          <label class="check"><input type="checkbox" id="startO40"> I'm 40 or older <span class="small muted">(you get extra time to review severance)</span></label>
+          <p class="start-err small" id="startErr" hidden>Pick a date first. A best guess is fine, you can change it later.</p>
+          <p class="small muted start-alt">Helping someone else through a layoff? <a href="share.html">Here's how to help &rarr;</a></p>
+        </div>
+        <div id="startOut" hidden>
+          <div class="row"><h3>Your next deadlines</h3><button class="linkbtn" id="startEdit" type="button">Change date</button></div>
+          <ul class="start-list" id="startList"></ul>
+          <button class="btn ghost" data-go="clock">See all my deadlines</button>
+        </div>
       </div>
 
       <div class="ls-sub" data-source="plan-top"
@@ -312,8 +342,8 @@ input[type=range]{width:100%;accent-color:var(--teal)}
           <div class="field"><label for="lastDay">Last day of work</label><input type="date" id="lastDay"></div>
           <div class="field"><label for="sevDay">Day you got the severance agreement</label><input type="date" id="sevDay"></div>
           <div class="checks">
-            <label class="check"><input type="checkbox" id="o40" checked> I'm 40 or older</label>
-            <label class="check"><input type="checkbox" id="group" checked> Others were laid off at the same time</label>
+            <label class="check"><input type="checkbox" id="o40"> I'm 40 or older</label>
+            <label class="check"><input type="checkbox" id="group"> Others were laid off at the same time</label>
             <label class="check"><input type="checkbox" id="h1b"> I'm on an H-1B, L-1, O-1, TN or E visa</label>
             <label class="check"><input type="checkbox" id="fed"> I was a federal employee</label>
             <label class="check"><input type="checkbox" id="fsa"> I have money left in an FSA</label>
@@ -509,13 +539,13 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 
   /* deadlines */
   var saved=store('clock')||{};
-  var defLast=add(today(),-7);
-  $('lastDay').value=saved.last||iso(defLast);
-  $('sevDay').value=saved.sev||iso(defLast);
+  $('lastDay').value=saved.last||'';
+  $('sevDay').value=saved.sev||'';
   ['o40','group','h1b','fed','fsa'].forEach(function(k){if(saved[k]!==undefined)$(k).checked=saved[k]});
 
   function deadlines(){
-    var last=parse($('lastDay').value||iso(defLast)), sev=parse($('sevDay').value||iso(defLast));
+    if(!$('lastDay').value)return [];
+    var last=parse($('lastDay').value), sev=parse($('sevDay').value||$('lastDay').value);
     var covEnd=new Date(last.getFullYear(),last.getMonth()+1,0);
     var items=[];
     items.push({d:add(last,7),t:'File for unemployment',x:'File in your first week, even if you got severance. Waiting can cost you benefit weeks, and in some states severance doesn\'t reduce benefits at all.'});
@@ -543,8 +573,33 @@ input[type=range]{width:100%;accent-color:var(--teal)}
   }
   function status(dd){ if(dd<0)return['done','Passed','c-done']; if(dd<=7)return['urgent',dd===0?'Today':dd+' days left','c-urgent']; if(dd<=21)return['soon',dd+' days left','c-soon']; return['',dd+' days left','c-ok'] }
 
+  function renderStart(items){
+    var has=!!$('lastDay').value;
+    $('startAsk').hidden=has; $('startOut').hidden=!has;
+    if(!has)return;
+    var up=items.filter(function(i){return diff(i.d)>=0}).slice(0,3);
+    $('startList').innerHTML=up.length?up.map(function(it){var dd=diff(it.d),st=status(dd);return '<li><span class="chip '+st[2]+'">'+st[1]+'</span><b>'+it.t+'</b><span class="small muted">'+fmt(it.d)+'</span></li>'}).join(''):'<li>Nothing urgent right now.</li>';
+  }
+  $('startGo').addEventListener('click',function(){
+    var v=$('startDay').value; $('startErr').hidden=!!v; if(!v)return;
+    $('lastDay').value=v; if(!$('sevDay').value)$('sevDay').value=v;
+    $('o40').checked=$('startO40').checked; renderClock();
+    $('startCard').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('startEdit').addEventListener('click',function(){
+    $('startDay').value=$('lastDay').value; $('startO40').checked=$('o40').checked;
+    $('startAsk').hidden=false; $('startOut').hidden=true; $('startDay').focus();
+  });
   function renderClock(){
     var items=deadlines(), out='', open=0;
+    renderStart(items);
+    if(!items.length){
+      $('timeline').innerHTML='<p class="small muted">Add your last day of work and we\'ll lay out every date here.</p>';
+      $('todayLbl').textContent='Today is '+fmt(today()); $('navCount').textContent=''; $('dayLabel').textContent='Your plan'; $('nextCard').innerHTML=''; $('nextCard').hidden=true;
+      var s0={}; ['o40','group','h1b','fed','fsa'].forEach(function(k){s0[k]=$(k).checked}); s0.last=''; s0.sev=$('sevDay').value; store('clock',s0);
+      return;
+    }
+    $('nextCard').hidden=false;
     items.forEach(function(it){
       var dd=diff(it.d), s=status(dd); if(dd>=0&&dd<=21)open++;
       out+='<div class="ti"><div class="date"><b>'+fmt(it.d)+'</b>'+it.d.getFullYear()+'</div><span class="pin '+s[0]+'"></span><div class="body"><div class="row" style="justify-content:flex-start"><h4>'+it.t+'</h4><span class="chip '+s[2]+'">'+s[1]+'</span></div><p class="small muted">'+it.x+'</p></div></div>';
@@ -552,8 +607,8 @@ input[type=range]{width:100%;accent-color:var(--teal)}
     $('timeline').innerHTML=out;
     $('todayLbl').textContent='Today is '+fmt(today());
     $('navCount').textContent=open?open+' soon':'';
-    var last=parse($('lastDay').value||iso(defLast)), dn=Math.max(0,diff(last)*-1);
-    $('dayLabel').textContent='Day '+dn+' since your last day';
+    var last=parse($('lastDay').value), dl=diff(last);
+    $('dayLabel').textContent=dl>0?'Your last day is in '+dl+(dl===1?' day':' days'):dl===0?'Today is your last day':'Day '+(-dl)+' since your last day';
     var nxt=items.filter(function(i){return diff(i.d)>=0})[0];
     if(nxt){var dd=diff(nxt.d);
       $('nextCard').innerHTML='<div class="row"><span class="eyebrow">The next thing that can\'t wait</span><span class="chip '+status(dd)[2]+'">'+status(dd)[1]+'</span></div><p class="big">'+nxt.t+'</p><p class="sub" style="color:var(--ink-2)">'+nxt.x+'</p><div class="row" style="justify-content:flex-start"><button class="btn" data-go="clock">See all my deadlines</button>'+(nxt.k?'<button class="btn ghost" data-go="cover">Compare plans</button>':'')+'</div>';
